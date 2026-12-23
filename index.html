@@ -137,6 +137,27 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 #toast.show{transform:translateX(-50%) translateY(0)}#toast.bad{background:var(--r);color:#fff}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}.steps{grid-template-columns:repeat(3,1fr)}.hero{flex-direction:row;text-align:left;justify-content:space-between}.hero>div:first-child{max-width:430px}.cta{justify-content:flex-start}.hero h2{font-size:32px}.stats{grid-template-columns:repeat(4,1fr)}.modal{align-items:center;padding:16px}.box{border-radius:22px;border-bottom:1px solid var(--g)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#bn{background:linear-gradient(90deg,var(--b),var(--g));color:#00130d;text-align:center;font-weight:700;padding:6px 10px;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0;background:#070c18;padding:4px;border-radius:12px;border:1px solid var(--l)}
+.tabs button{background:none;border:0;color:var(--m);font:700 14px Rajdhani,sans-serif;padding:9px 2px;border-radius:9px;cursor:pointer}.tabs button.on{background:linear-gradient(90deg,var(--b),var(--g));color:#00130d}
+.ed input[type=text],.ed input[type=number],.ed input[type=password],.ed textarea,#adNote{width:100%;background:#070c18;border:1px solid var(--l);border-radius:10px;padding:10px;color:var(--t);font:600 15px Rajdhani,sans-serif;margin:4px 0}
+.er5{border:1px solid var(--l);border-radius:12px;padding:10px;margin:8px 0;background:#0a1120}
+.r2,.r3{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.er5 label,.tl{display:block;font-size:12px;color:var(--m)}.tl{margin-top:8px}.ck{display:flex!important;gap:6px;align-items:center;font-size:14px!important}.ck input{width:auto}
+.er5 input[type=range]{width:100%}
+.oimg{width:100%;max-width:320px;border-radius:12px;margin-top:8px;display:block}
+.onote{background:#0a1a2c;border-left:3px solid var(--g);padding:8px 10px;margin-top:8px;border-radius:8px;font-size:14px}
+.ed input[type=color]{width:100%;height:40px;border:0;background:none;padding:0}
+.tabs{grid-template-columns:repeat(5,1fr)}.tabs button{font-size:12.5px}
+.ed input[type=datetime-local],.ed select{width:100%;background:#070c18;border:1px solid var(--l);border-radius:10px;padding:10px;color:var(--t);font:600 15px Rajdhani,sans-serif;margin:4px 0;color-scheme:dark}
+#cdb{background:#1a0f2e;color:#ffd166;text-align:center;font:700 13px Orbitron,sans-serif;padding:7px 8px;letter-spacing:1px}
+#waf{position:fixed;right:16px;bottom:84px;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:150;box-shadow:0 4px 18px #25d36688}
+.wheel{position:relative;width:250px;height:250px;margin:14px auto}
+.wd{position:absolute;inset:0;border-radius:50%;border:4px solid var(--g);box-shadow:0 0 26px #00ffa355;transition:transform 4.2s cubic-bezier(.12,.7,.1,1)}
+.wd span{position:absolute;left:50%;top:50%;transform-origin:0 0;font:700 11px Orbitron,sans-serif;color:#fff;white-space:nowrap;text-shadow:0 1px 3px #000}
+.ptr{position:absolute;left:50%;top:-12px;transform:translateX(-50%);border:11px solid transparent;border-top:20px solid var(--r);z-index:2}
+#lpop{position:fixed;left:12px;bottom:20px;background:#0b1222;border:1px solid var(--g);color:var(--t);padding:10px 14px;border-radius:12px;font-size:14px;z-index:160;transform:translateX(-130%);transition:.5s;max-width:78%}#lpop.show{transform:none}#lpop small{display:block;color:var(--m);font-size:11px}
+.trk{display:flex;gap:4px;margin:10px 0 2px}.trk i{flex:1;font-style:normal;font-size:11px;color:var(--m);text-align:center}.trk i b{display:block;height:5px;border-radius:5px;background:var(--l);margin-bottom:4px}.trk i.d b{background:var(--g)}.trk i.a b{background:linear-gradient(90deg,var(--g),var(--l));animation:trp 1.1s infinite alternate}.trk i.d,.trk i.a{color:var(--t)}@keyframes trp{to{opacity:.35}}
 </style>
 </head>
 <body>
@@ -154,6 +175,7 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 <section class="hero"><div><h2>Free Fire ke <span class="glow">Diamond Cards</span>, ek tap me</h2><p>Apna card chuno, UPI se pay karo aur order bhejo. Bina account ke bhi kharid sakte ho. Account banaoge to credit aur virtual card bhi milega.</p><div class="cta"><a href="#packs" class="btn">CARDS DEKHO</a><a href="#how" class="btn gh">KAISE KAAM KARTA HAI</a></div></div><div class="hc"><div class="float" id="heroCard"></div></div></section>
 <section><div class="stats"><div><b>₹500+</b><small>Se shuru</small></div><div><b>20</b><small>Card options</small></div><div><b>UPI</b><small>Safe payment</small></div><div><b>24x7</b><small>Support</small></div></div></section>
 
+<section id="spinSec"><div class="sh"><h3>LUCKY SPIN</h3><p>Roz ek baar ghumao, coupon jeeto!</p></div><div class="wheel"><div class="ptr"></div><div class="wd" id="wd"></div></div><div style="text-align:center"><button class="btn" id="spBtn">GHUMAO!</button><p class="hint" id="spRes" style="margin-top:10px"></p></div></section>
 <section id="packs"><div class="sh"><h3>APNA CARD CHUNO</h3><p>Jitna bada card, utne zyada diamonds.</p></div>
 <div class="chips" id="chips"><button class="chip2 on" data-f="all">Sabhi</button><button class="chip2" data-f="s">Starter</button><button class="chip2" data-f="p">Pro</button><button class="chip2" data-f="e">Elite</button></div><div class="grid" id="grid"></div></section>
 
@@ -191,7 +213,7 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 <!-- payment -->
 <div id="modal" class="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mX" aria-label="Band karo">✕</button>
 <div id="mCard"></div><div class="amt" id="mAmt"></div><div class="pf">Account: <b id="mWho"></b></div>
-<div id="payForm"><div class="qrw"><img id="qrImg" alt="PhonePe QR" width="198" height="198"></div>
+<div id="payForm"><div class="qrr"><input id="cpIn" type="text" placeholder="Coupon code (agar hai)" autocomplete="off" style="flex:2;padding:12px;border-radius:10px;border:1px solid var(--l);background:#070c18;color:var(--t);font:600 15px Rajdhani,sans-serif;text-transform:uppercase"><button class="btn sm" id="cpGo" type="button">LAGAO</button></div><div class="msg" id="cpMsg"></div><div class="qrw"><img id="qrImg" alt="PhonePe QR" width="198" height="198"></div>
 <div class="qrr"><a class="btn upi" id="upiBtn" href="#">UPI APP SE PAY KARO</a><a class="btn gh" id="qrSave" download="rohitfx-qr.png" href="#">QR SAVE KARO</a></div>
 <small class="hint">Ek hi phone me ho to "UPI app se pay karo" dabao. Dusre phone se ho to QR scan karo.</small>
 <div class="dv">PAYMENT KE BAAD</div>
@@ -203,16 +225,35 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 
 <!-- owner admin panel -->
 <div id="admin" class="modal" role="dialog" aria-modal="true"><div class="box wide"><button class="x" id="adX" aria-label="Band karo">✕</button>
-<h3 class="glow" style="font-size:16px;letter-spacing:3px">OWNER PANEL</h3><p class="hint">Is phone par kiye gaye approvals ka hisaab.</p>
+<h3 class="glow" style="font-size:16px;letter-spacing:3px">OWNER PANEL</h3>
+<div class="tabs" id="tabs"><button class="on" data-tb="o">Orders</button><button data-tb="c">Cards</button><button data-tb="t">Texts</button><button data-tb="f">Offers</button><button data-tb="s">Settings</button></div>
+<div class="tb" id="tb_o">
 <div class="kp"><div><b id="kN">0</b><small>Approved</small></div><div><b id="kR">₹0</b><small>Kamai</small></div><div><b id="kD">0</b><small>Diamonds</small></div></div>
 <div class="h4">ORDER CODE CHECK KARO</div><textarea id="adIn" rows="3" placeholder="Customer ka Order Code (RFX1....) yahan paste karo"></textarea>
 <div class="oa"><button class="btn sm" id="adCheck">CHECK KARO</button><button class="btn sm gh" id="adClear">CLEAR</button></div>
 <div id="adDet"></div>
-<div class="h4">APPROVALS</div><div id="adLog"></div>
+<div class="h4">APPROVALS</div><div id="adLog"></div></div>
+<div class="tb hidden ed" id="tb_c"><p class="hint">Kisi bhi card ka naam, diamonds, price badlo. Turant dikhta hai. Sabko dikhane ke liye Settings me PUBLISH dabao.</p><div id="cEd"></div><button class="btn sm" id="cAdd">+ NAYA CARD</button></div>
+<div class="tb hidden ed" id="tb_t"><p class="hint">Site ka koi bhi text badlo.</p><div id="tEd"></div></div>
+<div class="tb hidden ed" id="tb_f">
+<div class="h4">OFFER TIMER + SAB CARDS PAR DISCOUNT</div><label class="tl">Offer kab tak (date + time)<input type="datetime-local" data-s="timerEnd"></label><label class="tl">Offer ka naam<input type="text" data-s="timerText"></label><label class="tl">Sab cards par discount % (khali = sirf timer dikhao)<input type="number" inputmode="numeric" data-s="offpct"></label>
+<div class="h4">COUPON CODES</div><div id="cpEd"></div><button class="btn sm" id="cpAdd">+ NAYA COUPON</button>
+<div class="h4">LUCKY SPIN INAAM</div><p class="hint">Har slice par upar wale coupons me se ek code likho. Khali code = "kismat nahi".</p><div id="spEd"></div><button class="btn sm" id="spAdd">+ NAYI SLICE</button>
+<div class="h4">LIVE POPUP</div><p class="hint">Sirf asli customers ke naam daalo (unki ijazat se). Har line: Naam|Card, jaise Rahul|Titan</p><textarea id="popTx" rows="4"></textarea><label class="tl">Popup chalu?<select data-s="popOn"><option value="1">Haan</option><option value="0">Nahi</option></select></label></div>
+<div class="tb hidden ed" id="tb_s">
+<div class="h4">PAYMENT</div>
+<label class="tl">UPI ID<input type="text" data-s="upi"></label><label class="tl">UPI naam (customer ko dikhta hai)<input type="text" data-s="upn"></label><label class="tl">WhatsApp number (919876543210)<input type="text" data-s="wa" inputmode="numeric"></label>
+<label class="tl">QR photo (nayi QR upload karo)<input type="file" id="sQr" accept="image/*"></label><img id="qPrev" alt="" width="120" style="margin-top:6px;border-radius:8px"><button class="btn sm gh" id="qRes">QR PURANI KARO</button>
+<div class="h4">LOOK</div>
+<div class="r3"><label class="tl">Rang 1<input type="color" data-s="g"></label><label class="tl">Rang 2<input type="color" data-s="b"></label><label class="tl">Rang 3<input type="color" data-s="p"></label></div>
+<label class="tl">Upar ka banner (khali = nahi dikhega)<input type="text" data-s="banner"></label>
+<label class="tl">Extra CSS (advanced)<textarea rows="3" data-s="css"></textarea></label>
+<div class="h4">PUBLISH (SABKO DIKHANE KE LIYE)</div><p class="hint">GitHub token: GitHub - Settings - Developer settings - Fine-grained tokens, sirf is repo par Contents: Read and write. Token yahin encrypt hokar is phone me save hota hai.</p>
+<label class="tl">GitHub username<input type="text" id="ghU"></label><label class="tl">Repo<input type="text" id="ghR"></label><label class="tl">Branch<input type="text" id="ghB"></label><label class="tl">Token<input type="password" id="ghT" autocomplete="off"></label>
+<div class="oa mt"><button class="btn sm" id="bPub">PUBLISH KARO</button><button class="btn sm gh" id="bJson">JSON COPY</button><button class="btn sm gh" id="bReset">DRAFT RESET</button></div><p class="hint" id="pubMsg"></p><textarea id="jOut" rows="4" class="hidden" readonly></textarea>
 <div class="h4">OWNER PASSWORD BADLO</div><p class="hint">Naya email + password daalo, naya lock banega. Use code me <b>OWNER</b> wali line ki jagah paste karo.</p>
-<div class="fld"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="nE" type="email" placeholder="Naya owner email" autocomplete="off"></div>
-<div class="fld"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="nP" type="password" placeholder="Naya password (10+ characters)" autocomplete="new-password"></div>
-<button class="btn sm" id="nGo">NAYA LOCK BANAO</button><textarea id="nOut" rows="4" class="hidden" readonly></textarea>
+<input type="text" id="nE" placeholder="Naya owner email" autocomplete="off"><input type="password" id="nP" placeholder="Naya password (10+ characters)" autocomplete="new-password">
+<button class="btn sm" id="nGo">NAYA LOCK BANAO</button><textarea id="nOut" rows="4" class="hidden" readonly></textarea></div>
 <div class="oa mt"><button class="btn sm red" id="adOut">OWNER LOGOUT</button></div></div></div>
 <div id="toast" role="status"></div>
 
@@ -226,8 +267,7 @@ const QR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAHgAQAAAABVr4M4AAAH
 const NAMES=["Spark","Flare","Ember","Blaze","Nova","Pulse","Orbit","Comet","Aurora","Zenith","Titan","Vortex","Quasar","Eclipse","Galaxy","Cosmos","Infinity","Supreme","Royal","Legend"];
 const DIA=[25000,60000,75000,90000,110000,130000,150000,170000,190000,210000,230000,250000,270000,290000,310000,330000,350000,370000,390000,410000];
 const HUES=[160,185,205,225,250,275,300,325,345,10,25,40,55,130,150,175,215,265,315,0];
-const PACKS=DIA.map((d,i)=>{const price=500*(i+1);return{price,dia:d,name:NAMES[i],hue:HUES[i],tier:price<=2000?"s":(price<=5000?"p":"e")}});
-const BYP={};PACKS.forEach(p=>BYP[p.price]=p);
+let PACKS=[];const tierOf=p=>p.price<=2000?"s":(p.price<=5000?"p":"e");const defPacks=()=>DIA.map((d,i)=>{const price=500*(i+1);return{price,dia:d,name:NAMES[i],hue:HUES[i],badge:price===2000?"POPULAR":(price===10000?"BEST VALUE":""),show:true}});
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString("en-IN");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const enc=new TextEncoder(),dec=new TextDecoder();
@@ -255,24 +295,24 @@ function commit(fn){const all=users();fn(all[me]);saveU(all)}
 function countTo(t){const s=shown,t0=performance.now();(function f(n){const k=Math.min((n-t0)/900,1);shown=Math.round(s+(t-s)*k);$("cTop").textContent=fmt(shown);if(k<1)requestAnimationFrame(f)})(t0)}
 /* render */
 function render(){
- $("heroCard").innerHTML=art(PACKS[9],true);
- $("grid").innerHTML=PACKS.filter(p=>filter==="all"||p.tier===filter).map(p=>{const i=PACKS.indexOf(p),b=p.price===2000?'<div class="badge">POPULAR</div>':(p.price===10000?'<div class="badge">BEST VALUE</div>':"");return`<div class="pack">${b}${art(p)}<div class="pi"><span>Price</span><b>₹${fmt(p.price)}</b></div><button data-i="${i}">Buy now</button></div>`}).join("");
+ {const v=PACKS.filter(p=>p.show!==false);if(v.length)$("heroCard").innerHTML=art(v[Math.min(9,v.length-1)],true)}
+ $("grid").innerHTML=PACKS.filter(p=>p.show!==false&&(filter==="all"||tierOf(p)===filter)).map(p=>{const i=PACKS.indexOf(p),b=p.badge?'<div class="badge">'+esc(p.badge)+"</div>":"";return`<div class="pack">${b}${art(p)}<div class="pi"><span>Price</span><b>${eff(p)<p.price?`<s style="color:var(--m);font-size:12px">₹${fmt(p.price)}</s> `:""}₹${fmt(eff(p))}</b></div><button data-i="${i}">Buy now</button></div>`}).join("");
  const u=me&&U();
  $("guestBox").classList.toggle("hidden",!!(me||owner));$("userBox").classList.toggle("hidden",!(me||owner));
- $("pill").classList.toggle("hidden",!me);$("gate").classList.toggle("hidden",!!me);$("ordSec").classList.toggle("hidden",!(me||G().length));$("apBox").classList.toggle("hidden",!me);
+ $("pill").classList.toggle("hidden",!me);$("gate").classList.toggle("hidden",!!me);$("ordSec").classList.toggle("hidden",!(me||G().length));$("apBox").classList.toggle("hidden",!(me||G().length));
  $("bAdmin").classList.toggle("hidden",!owner);
  if(owner){$("av").textContent="★";$("mName").textContent="Owner";$("mMail").textContent="Admin access active"}
  if(u){$("av").textContent=me[0].toUpperCase();$("mName").textContent=me.split("@")[0];$("mMail").textContent=me;
   $("cNum").textContent=u.card||"•••• •••• •••• ••••";$("cName").textContent=me.split("@")[0].toUpperCase();$("cBal").textContent=fmt(u.credit);
  }
  {const list=u?u.orders:G(),L={pending:me?"Owner check kar raha hai":"Owner ko bheja gaya",approved:"Approved"};
-  $("orders").innerHTML=list.length?list.slice().reverse().map(o=>`<div class="o"><div class="or"><span>${esc(o.name)} Card<br><small>${esc(o.date)} • UTR ${esc(o.utr)}</small><br><span class="sb ${o.status}">${L[o.status]}</span></span><span><b>${o.status==="approved"?"+":""}${fmt(o.dia)}</b><br><small>₹${fmt(o.price)}</small></span></div>${o.status==="pending"?`<div class="oa"><button class="btn sm" data-copy="${esc(o.id)}">ORDER CODE COPY</button><a class="btn sm wa" target="_blank" rel="noopener" href="${esc(waLink(o))}">WHATSAPP</a></div>`:""}</div>`).join(""):'<p class="empty">Abhi koi order nahi hai.</p>'}
+  $("orders").innerHTML=list.length?list.slice().reverse().map(o=>`<div class="o"><div class="or"><span>${esc(o.name)} Card<br><small>${esc(o.date)} • UTR ${esc(o.utr)}</small><br><span class="sb ${o.status}">${L[o.status]}</span></span><span><b>${o.status==="approved"?"+":""}${fmt(o.dia)}</b><br><small>₹${fmt(o.price)}</small></span></div>${trk(o)}${o.status==="pending"?`<div class="oa"><button class="btn sm" data-copy="${esc(o.id)}">ORDER CODE COPY</button><a class="btn sm wa" target="_blank" rel="noopener" href="${esc(waLink(o))}">WHATSAPP</a></div>`:""}${o.note?`<div class="onote">${esc(o.note)}</div>`:""}${o.img?`<img class="oimg" src="${o.img}" alt="Owner ki photo"><div class="oa"><a class="btn sm gh" download="rohitfx-photo.jpg" href="${o.img}">PHOTO SAVE</a></div>`:""}</div>`).join(""):'<p class="empty">Abhi koi order nahi hai.</p>'}
 }
 $("chips").onclick=e=>{const b=e.target.closest(".chip2");if(!b)return;filter=b.dataset.f;document.querySelectorAll(".chip2").forEach(x=>x.classList.toggle("on",x===b));render()};
 $("grid").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)openPay(+b.dataset.i)};
 $("av").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("hidden")};
 document.addEventListener("click",e=>{if(!e.target.closest(".hr"))$("menu").classList.add("hidden")});
-$("bOut").onclick=()=>{ls.set("rfx4_session","");me=null;owner=null;$("menu").classList.add("hidden");shown=0;render();toast("Logout ho gaye.")};
+$("bOut").onclick=()=>{ls.set("rfx4_session","");me=null;owner=null;ownerOff();$("menu").classList.add("hidden");shown=0;render();toast("Logout ho gaye.")};
 /* auth modal */
 function setMode(m){mode=m;const su=m==="signup";$("seg").classList.toggle("su",su);$("tL").classList.toggle("on",!su);$("tS").classList.toggle("on",su);$("meter").classList.toggle("hidden",!su);$("aBtn").textContent=su?"ACCOUNT BANAO":"LOGIN KARO";
  $("aSub").textContent=pend!==null?"Payment se pehle "+(su?"account banao.":"login karo."):(su?"Email aur password se naya account banao.":"Wapas aao! Email aur password se login karo.");$("iP").autocomplete=su?"new-password":"current-password";clr()}
@@ -302,7 +342,7 @@ $("aForm").addEventListener("submit",async e=>{
   }else if(isOwner){
    const o=await unlockOwner(email,pw);
    if(!o){fails++;if(fails>=5){lock=Date.now()+30000;fails=0}return bad("fP","Email ya password galat hai.")}
-   fails=0;owner=o;me=null;ls.set("rfx4_session","");closeAfter("Welcome Owner!");openAdmin();
+   fails=0;owner=o;me=null;useDraft();ls.set("rfx4_session","");closeAfter("Welcome Owner!");openAdmin();
   }else{
    const u=users()[email];
    if(!u||b64u(await pbkBits(pw,ub64(u.salt),100000))!==u.hash){fails++;if(fails>=5){lock=Date.now()+30000;fails=0}return bad("fP","Email ya password galat hai.")}
@@ -312,13 +352,13 @@ $("aForm").addEventListener("submit",async e=>{
 });
 function closeAfter(msg){const go=pend;pend=null;$("auth").classList.remove("show");$("iP").value="";shown=me?U().credit:0;$("cTop").textContent=fmt(shown);render();toast(msg);if(go!==null&&me)openPay(go)}
 /* payment + order code */
-const waLink=o=>"https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent("Rohit FX order\n"+orderCode(o));
-function orderCode(o){return"RFX1."+b64u(enc.encode(JSON.stringify({i:o.id,e:o.e||me||"guest",p:o.price,u:o.uid,t:o.utr,s:o.ts})))}
+const waLink=o=>"https://wa.me/"+(CFG.s.wa||OWNER_WA)+"?text="+encodeURIComponent("Rohit FX order\n"+orderCode(o));
+function orderCode(o){return"RFX1."+b64u(enc.encode(JSON.stringify({i:o.id,e:o.e||me||"guest",p:o.price,u:o.uid,t:o.utr,s:o.ts,n:o.name,d:o.dia,c:o.cp||""})))}
 function openPay(i){
  if(owner)return toast("Owner account se khareed nahi hoti. Customer ki tarah dekhne ke liye owner logout karo.",true);
  sel=PACKS[i];$("mCard").innerHTML=art(sel);$("mAmt").textContent="PAY ₹"+fmt(sel.price);$("mWho").textContent=me||"Guest (bina account)";
- $("qrImg").src=QR;$("qrSave").href=QR;$("upiBtn").href="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(UPI_NAME)+"&am="+sel.price+".00&cu=INR&tn="+encodeURIComponent("RohitFX "+sel.name+" card");
- $("fUid").value=(me&&U().uid)||"";$("fUtr").value="";$("optAcc").classList.toggle("hidden",!!me);$("payForm").classList.remove("hidden");$("payDone").classList.add("hidden");$("modal").classList.add("show")}
+ $("qrImg").src=CFG.s.qr||QR;$("qrSave").href=CFG.s.qr||QR;$("upiBtn").href="upi://pay?pa="+encodeURIComponent(CFG.s.upi||UPI_ID)+"&pn="+encodeURIComponent(CFG.s.upn||UPI_NAME)+"&am="+sel.price+".00&cu=INR&tn="+encodeURIComponent("RohitFX "+sel.name+" card");
+ $("fUid").value=(me&&U().uid)||"";$("fUtr").value="";$("optAcc").classList.toggle("hidden",!!me);$("payForm").classList.remove("hidden");$("payDone").classList.add("hidden");cur={p:eff(sel),cp:""};$("cpIn").value=ls.get("rfx6_cpn")||"";$("cpMsg").textContent="";if($("cpIn").value)tryCpn(true);else setAmt();$("modal").classList.add("show")}
 $("bOpt").onclick=e=>{e.preventDefault();$("modal").classList.remove("show");openAuth("signup")};
 $("mX").onclick=()=>$("modal").classList.remove("show");$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
 const rid=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=crypto.getRandomValues(new Uint8Array(8));return Array.from(a,x=>c[x%c.length]).join("")};
@@ -327,7 +367,7 @@ $("mGo").onclick=()=>{
  if(!/^\d{6,12}$/.test(uid))return toast("Free Fire UID 6 se 12 digit ka hona chahiye",true);
  if(!/^\d{12}$/.test(utr))return toast("UTR 12 digit ka hona chahiye",true);
  if(Object.values(users()).some(x=>x.orders.some(o=>o.utr===utr))||G().some(o=>o.utr===utr))return toast("Ye UTR pehle use ho chuka hai",true);
- const o={id:rid(),e:me||"guest",name:sel.name,price:sel.price,dia:sel.dia,uid,utr,ts:Date.now(),date:new Date().toLocaleDateString("en-IN"),status:"pending"};
+ const o={id:rid(),e:me||"guest",name:sel.name,price:cur.p,cp:cur.cp,dia:sel.dia,uid,utr,ts:Date.now(),date:new Date().toLocaleDateString("en-IN"),status:"pending"};
  if(me)commit(u=>{u.uid=uid;u.orders.push(o)});else{const l=G();l.push(o);saveG(l)}
  render();$("oCode").value=orderCode(o);$("oWa").href=waLink(o);
  $("dsteps").innerHTML=me?"1. Ye Order Code copy karke owner ko WhatsApp par bhejo, saath me payment screenshot.<br>2. Owner payment check karke Approval Code bhejega.<br>3. Wo code \"Mere Orders\" me daalo, credit mil jayega.":"1. Ye Order Code copy karke owner ko WhatsApp par bhejo, saath me payment screenshot.<br>2. Owner payment check karke tumhare Free Fire UID par diamonds bhej dega.<br>Credit aur virtual card chahiye to upar Sign up karo (optional).";
@@ -335,46 +375,87 @@ $("mGo").onclick=()=>{
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copy ho gaya.")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copy ho gaya.")}catch(x){toast("Copy nahi hua, code select karke copy karo.",true)}a.remove()}}
 $("oCopy").onclick=()=>copy($("oCode").value);
 $("orders").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const o=(me?U().orders:G()).find(x=>x.id===b.dataset.copy);if(o)copy(orderCode(o))});
-/* approval code (customer) */
-$("apBtn").onclick=async()=>{
- const raw=$("apIn").value.replace(/\s+/g,"");if(!raw)return toast("Pehle Approval Code paste karo",true);
- try{
-  const [pl,sig]=raw.split(".");if(!pl||!sig)throw"Code galat hai.";
-  const payload=dec.decode(ub64(pl)),ok=await subtle.verify({name:"ECDSA",hash:"SHA-256"},await pubKey(),ub64(sig),enc.encode(payload));
-  if(!ok)throw"Ye code asli nahi hai.";
-  const [v,id,email,price]=payload.split("|");if(v!=="A1")throw"Code ka version galat hai.";
-  if(email!==me)throw"Ye code kisi aur account ka hai.";
-  const o=U().orders.find(x=>x.id===id);if(!o)throw"Is account me ye order nahi mila (order isi phone par banana hota hai).";
-  if(o.status!=="pending")throw"Ye order pehle hi approve ho chuka hai.";if(String(o.price)!==price)throw"Amount match nahi hua.";
-  const before=U().credit;
-  commit(u=>{const x=u.orders.find(q=>q.id===id);x.status="approved";u.credit+=x.dia;if(!u.card)u.card="7777 "+Array.from({length:3},()=>1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000).join(" ")});
-  $("apIn").value="";render();countTo(U().credit);const p=$("pill");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");toast("+"+fmt(U().credit-before)+" credit add ho gaya!");window.scrollTo({top:0,behavior:"smooth"});
- }catch(e){toast(typeof e==="string"?e:"Code padh nahi paya. Poora code paste karo.",true)}};
 /* owner admin panel */
 const olog=()=>rd("rfx4_olog",[]);
-function adStats(){const l=olog();$("kN").textContent=l.length;$("kR").textContent="₹"+fmt(l.reduce((a,x)=>a+x.p,0));$("kD").textContent=fmt(l.reduce((a,x)=>a+(BYP[x.p]?BYP[x.p].dia:0),0));
+function adStats(){const l=olog();$("kN").textContent=l.length;$("kR").textContent="₹"+fmt(l.reduce((a,x)=>a+x.p,0));$("kD").textContent=fmt(l.reduce((a,x)=>a+(x.g||0),0));
  $("adLog").innerHTML=l.length?l.slice().reverse().slice(0,30).map(x=>`<div class="o"><div class="or"><span>${esc(x.e)}<br><small>${esc(x.d)} • ${esc(x.i)}</small></span><span><b>₹${fmt(x.p)}</b></span></div></div>`).join(""):'<p class="empty">Abhi koi approval nahi hua.</p>'}
-function openAdmin(){adStats();$("adDet").innerHTML="";$("adIn").value="";$("admin").classList.add("show")}
+function openAdmin(){adStats();$("adDet").innerHTML="";$("adIn").value="";tab("o");$("admin").classList.add("show")}
 $("bAdmin").onclick=()=>{$("menu").classList.add("hidden");openAdmin()};$("adX").onclick=()=>$("admin").classList.remove("show");
 $("adClear").onclick=()=>{$("adIn").value="";$("adDet").innerHTML=""};
-$("adOut").onclick=()=>{owner=null;$("admin").classList.remove("show");render();toast("Owner logout ho gaya.")};
+$("adOut").onclick=()=>{owner=null;ownerOff();$("admin").classList.remove("show");render();toast("Owner logout ho gaya.")};
 function readOrder(txt){const t=txt.replace(/\s+/g,"");const m=t.match(/RFX1\.[A-Za-z0-9_-]+/);if(!m)throw"Order Code nahi mila (RFX1. se shuru hona chahiye).";
  let o;try{o=JSON.parse(dec.decode(ub64(m[0].slice(5))))}catch(e){throw"Order Code kharab hai."}
- if(!/^[A-Z0-9]{8}$/.test(o.i)||!(o.e==="guest"||/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(o.e))||!BYP[o.p]||!/^\d{6,12}$/.test(o.u)||!/^\d{12}$/.test(o.t))throw"Order Code ki details galat hain.";return o}
+ if(!o||!/^[A-Z0-9]{8}$/.test(o.i)||!(o.e==="guest"||/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(o.e))||!(o.p>0)||!/^\d{6,12}$/.test(o.u)||!/^\d{12}$/.test(o.t))throw"Order Code ki details galat hain.";
+ o.n=String(o.n||"Card").slice(0,40);o.c=String(o.c||"").slice(0,20);o.d=+o.d||0;return o}
 $("adCheck").onclick=()=>{
  let o;try{o=readOrder($("adIn").value)}catch(e){$("adDet").innerHTML='<p class="er mt">'+esc(e)+"</p>";return}
- const pk=BYP[o.p],done=olog().find(x=>x.i===o.i);
- $("adDet").innerHTML=`<div class="det"><div><span>Customer</span><b>${esc(o.e)}</b></div><div><span>Card</span><b>${esc(pk.name)} • ${fmt(pk.dia)} 💎</b></div><div><span>Amount</span><b class="ok">₹${fmt(o.p)}</b></div><div><span>Free Fire UID</span><b>${esc(o.u)}</b></div><div><span>UTR</span><b>${esc(o.t)}</b></div><div><span>Order ID</span><b>${esc(o.i)}</b></div></div>
- <p class="hint">PhonePe me check karo: <b>₹${fmt(o.p)}</b> aaye hain aur UTR <b>${esc(o.t)}</b> mil raha hai. Fir hi approve karo, aur UID par diamonds bhejo.</p>
- <div class="oa"><button class="btn sm" id="adOk">${o.e==="guest"?"VERIFIED, LOG KARO":(done?"CODE DOBARA DIKHAO":"APPROVE KARO")}</button></div><div id="adRes"></div>`;
+ const done=olog().find(x=>x.i===o.i);
+ $("adDet").innerHTML=`<div class="det"><div><span>Customer</span><b>${esc(o.e)}</b></div><div><span>Card</span><b>${esc(o.n)} • ${fmt(o.d)} 💎</b></div><div><span>Amount</span><b class="ok">₹${fmt(o.p)}</b></div><div><span>Free Fire UID</span><b>${esc(o.u)}</b></div><div><span>Coupon</span><b>${esc(o.c||"-")}</b></div><div><span>UTR</span><b>${esc(o.t)}</b></div><div><span>Order ID</span><b>${esc(o.i)}</b></div></div>
+ ${warnOf(o)}<p class="hint">PhonePe me check karo: <b>₹${fmt(o.p)}</b> aaye hain aur UTR <b>${esc(o.t)}</b> mil raha hai. Fir approve karo.${o.e==="guest"?" Guest hai: UID par diamonds bhi bhejo.":""}</p>
+ <div class="ed"><label class="tl">Customer ko photo bhejo (virtual card / game currency, optional)<input type="file" id="apPh" accept="image/*"></label><label class="tl">Customer ko message (optional)<textarea id="adNote" rows="2" maxlength="300"></textarea></label></div>
+ <div class="oa"><button class="btn sm" id="adOk">${done?"CODE DOBARA BANAO":"APPROVE + CODE BANAO"}</button></div><div id="adRes"></div>`;
  $("adOk").onclick=()=>approve(o,done)};
+async function shaB(b){return Array.from(new Uint8Array(await subtle.digest("SHA-256",b))).map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function shrink(file){const bm=await createImageBitmap(file);let m=Math.min(1,440/Math.max(bm.width,bm.height)),w=Math.round(bm.width*m),h=Math.round(bm.height*m);
+ for(let t=0;t<8;t++){const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bm,0,0,w,h);
+  for(let q=.85;q>=.3;q-=.15){const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(bl.size<=15000)return new Uint8Array(await bl.arrayBuffer())}
+  w=Math.round(w*.8);h=Math.round(h*.8)}throw"Photo bahut badi hai."}
 async function approve(o,done){
- if(o.e==="guest"){if(!done){const l=olog();l.push({i:o.i,e:"guest",p:o.p,d:new Date().toLocaleDateString("en-IN")});ls.set("rfx4_olog",JSON.stringify(l));adStats()}$("adRes").innerHTML='<p class="hint ok">Verified ✓ Ab Free Fire UID '+esc(o.u)+' par diamonds bhejo aur customer ko WhatsApp par "done" bata do.</p>';return}
- const payload=["A1",o.i,o.e,o.p].join("|");
- const sig=await subtle.sign({name:"ECDSA",hash:"SHA-256"},owner.sk,enc.encode(payload)),code=b64u(enc.encode(payload))+"."+b64u(sig);
- if(!done){const l=olog();l.push({i:o.i,e:o.e,p:o.p,d:new Date().toLocaleDateString("en-IN")});ls.set("rfx4_olog",JSON.stringify(l));adStats()}
- $("adRes").innerHTML=`<div class="h4">APPROVAL CODE</div><p class="hint">Ye code customer ko WhatsApp par bhejo.</p><textarea id="apOut" rows="3" readonly>${code}</textarea><div class="oa"><button class="btn sm" id="apCopy">COPY KARO</button><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Rohit FX Approval Code:\n"+code)}">WHATSAPP</a></div>`;
- $("apCopy").onclick=()=>copy(code)}
+ let ph=null;const f=$("apPh").files[0];
+ if(f){try{ph=await shrink(f)}catch(e){$("adRes").innerHTML='<p class="er">'+esc(e)+"</p>";return}}
+ const note=($("adNote").value||"").replace(/[|\r\n]+/g," ").trim().slice(0,300);
+ const payload=["A2",o.i,o.e,o.p,note,ph?await shaB(ph):"-"].join("|");
+ const sig=await subtle.sign({name:"ECDSA",hash:"SHA-256"},owner.sk,enc.encode(payload)),code=b64u(enc.encode(payload))+"."+b64u(sig)+(ph?"."+b64u(ph):"");
+ if(!done){const l=olog();l.push({i:o.i,e:o.e,p:o.p,g:o.d,d:new Date().toLocaleDateString("en-IN")});ls.set("rfx4_olog",JSON.stringify(l));adStats()}
+ const link=location.origin+location.pathname+"#a="+code;
+ $("adRes").innerHTML=`<div class="h4">APPROVAL CODE</div><p class="hint">Ye code customer ko WhatsApp par bhejo (copy karke paste).</p><textarea id="apOut" rows="3" readonly>${code}</textarea><div class="oa"><button class="btn sm" id="apCopy">CODE COPY</button><button class="btn sm gh" id="apLink">LINK COPY</button><button class="btn sm wa" id="apShare">SHARE</button></div>`;
+ $("apCopy").onclick=()=>copy(code);$("apLink").onclick=()=>copy(link);
+ $("apShare").onclick=()=>{if(navigator.share)navigator.share({text:"Rohit FX Approval Code:\n"+code}).catch(()=>{});else copy(code)}}
+function tab(k){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tb===k));document.querySelectorAll(".tb").forEach(d=>d.classList.toggle("hidden",d.id!=="tb_"+k));if(k==="c")cardsEd();if(k==="t")textsEd();if(k==="s"||k==="f"){sFill();if(k==="f")offEd()}}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.tb)};
+const saveDraft=()=>ls.set("rfx5_draft",JSON.stringify(CFG));
+function edited(){saveDraft();PACKS=CFG.packs;applyConfig()}
+/* offers editor */
+function offEd(){
+ $("cpEd").innerHTML=CFG.coupons.map((c,i)=>`<div class="er5" data-ci="${i}"><div class="r2"><label>Code<input type="text" data-k="code" value="${esc(c.code)}"></label><label>Discount %<input type="number" inputmode="numeric" data-k="pct" value="${c.pct}"></label></div><label class="ck"><input type="checkbox" data-k="on" ${c.on!==false?"checked":""}> Chalu</label><button class="btn sm red" data-cd="${i}">DELETE</button></div>`).join("");
+ $("spEd").innerHTML=CFG.spin.map((c,i)=>`<div class="er5" data-si="${i}"><div class="r2"><label>Wheel par likha<input type="text" data-k="label" maxlength="12" value="${esc(c.label)}"></label><label>Coupon code<input type="text" data-k="code" value="${esc(c.code||"")}"></label></div><button class="btn sm red" data-sd="${i}">DELETE</button></div>`).join("");
+ $("popTx").value=CFG.pop.map(x=>x.n+"|"+x.c).join("\n")}
+$("cpEd").addEventListener("input",e=>{const t=e.target,r=t.closest("[data-ci]");if(!r||!t.dataset.k)return;const c=CFG.coupons[+r.dataset.ci],k=t.dataset.k;c[k]=k==="on"?t.checked:(k==="pct"?Math.min(90,Math.max(0,+t.value||0)):t.value.trim().toUpperCase());edited()});
+$("cpEd").addEventListener("click",e=>{const b=e.target.closest("[data-cd]");if(!b)return;CFG.coupons.splice(+b.dataset.cd,1);offEd();edited()});
+$("cpAdd").onclick=()=>{CFG.coupons.push({code:"NEW10",pct:10,on:true});offEd();edited()};
+$("spEd").addEventListener("input",e=>{const t=e.target,r=t.closest("[data-si]");if(!r||!t.dataset.k)return;CFG.spin[+r.dataset.si][t.dataset.k]=t.dataset.k==="code"?t.value.trim().toUpperCase():t.value;edited()});
+$("spEd").addEventListener("click",e=>{const b=e.target.closest("[data-sd]");if(!b)return;if(CFG.spin.length<=2)return toast("Kam se kam 2 slice chahiye",true);CFG.spin.splice(+b.dataset.sd,1);offEd();edited()});
+$("spAdd").onclick=()=>{if(CFG.spin.length>=12)return toast("Maximum 12 slice",true);CFG.spin.push({label:"Dobara try",code:""});offEd();edited()};
+$("popTx").addEventListener("input",e=>{CFG.pop=e.target.value.split("\n").map(l=>l.split("|")).filter(a=>a[0].trim()&&(a[1]||"").trim()).map(a=>({n:a[0].trim().slice(0,20),c:a[1].trim().slice(0,20)}));edited()});
+/* cards editor */
+function cardsEd(){$("cEd").innerHTML=CFG.packs.map((p,i)=>`<div class="er5" data-i="${i}"><div class="r2"><label>Naam<input type="text" data-k="name" value="${esc(p.name)}"></label><label>Badge<input type="text" data-k="badge" value="${esc(p.badge||"")}"></label></div><div class="r2"><label>Diamonds<input type="number" inputmode="numeric" data-k="dia" value="${p.dia}"></label><label>Price ₹<input type="number" inputmode="numeric" data-k="price" value="${p.price}"></label></div><div class="r2"><label>Rang<input type="range" min="0" max="360" data-k="hue" value="${p.hue}"></label><label class="ck"><input type="checkbox" data-k="show" ${p.show!==false?"checked":""}> Dikhao</label></div><button class="btn sm red" data-del="${i}">DELETE</button></div>`).join("")}
+$("cEd").addEventListener("input",e=>{const t=e.target,row=t.closest("[data-i]");if(!row||!t.dataset.k)return;const k=t.dataset.k,p=CFG.packs[+row.dataset.i];p[k]=k==="show"?t.checked:(["dia","price","hue"].includes(k)?Math.max(0,+t.value||0):t.value);edited()});
+$("cEd").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b||!confirm("Ye card delete karein?"))return;CFG.packs.splice(+b.dataset.del,1);cardsEd();edited()});
+$("cAdd").onclick=()=>{CFG.packs.push({name:"Naya",dia:10000,price:100,hue:200,badge:"",show:true});cardsEd();edited()};
+/* texts + faq editor */
+function textsEd(){$("tEd").innerHTML=TX.map(([k,l])=>`<label class="tl">${l}<textarea rows="2" data-t="${k}">${esc(CFG.t[k]!=null?CFG.t[k]:TDEF[k])}</textarea></label>`).join("")+'<div class="h4">FAQ (SAWAL-JAWAB)</div>'+CFG.faq.map((f,i)=>`<div class="er5" data-f="${i}"><input type="text" data-q value="${esc(f.q)}"><textarea rows="2" data-a>${esc(f.a)}</textarea><button class="btn sm red" data-fd="${i}">DELETE</button></div>`).join("")+'<button class="btn sm" id="fAdd">+ NAYA SAWAL</button>'}
+$("tEd").addEventListener("input",e=>{const t=e.target;if(t.dataset.t){CFG.t[t.dataset.t]=t.value;edited();return}const r=t.closest("[data-f]");if(!r)return;const f=CFG.faq[+r.dataset.f];if(t.hasAttribute("data-q"))f.q=t.value;else if(t.hasAttribute("data-a"))f.a=t.value;edited()});
+$("tEd").addEventListener("click",e=>{const d=e.target.closest("[data-fd]");if(d){CFG.faq.splice(+d.dataset.fd,1);textsEd();edited()}else if(e.target.id==="fAdd"){CFG.faq.push({q:"Naya sawal?",a:"Jawab yahan likho."});textsEd();edited()}});
+/* settings */
+function sFill(){document.querySelectorAll("#admin [data-s]").forEach(i=>i.value=CFG.s[i.dataset.s]||defS[i.dataset.s]||"");$("qPrev").src=CFG.s.qr||QR;const g=rd("rfx5_gh",{});$("ghU").value=g.u||"rohitxf";$("ghR").value=g.r||"rohitxf-cards6";$("ghB").value=g.b||"main";$("ghT").value="";$("ghT").placeholder=g.t?"(saved - khali chhodo)":"ghp_... / github_pat_..."}
+$("admin").addEventListener("input",e=>{const k=e.target.dataset.s;if(!k)return;CFG.s[k]=e.target.value.trim();edited()});
+$("sQr").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const bm=await createImageBitmap(f),m=Math.min(1,480/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*m);c.height=Math.round(bm.height*m);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);CFG.s.qr=c.toDataURL("image/png");edited();$("qPrev").src=CFG.s.qr;toast("QR badal gaya")}catch(x){toast("Photo nahi padh paye",true)}};
+$("qRes").onclick=()=>{delete CFG.s.qr;edited();$("qPrev").src=QR};
+const tkey=async()=>subtle.importKey("raw",await subtle.digest("SHA-256",enc.encode(owner.jwk.d)),"AES-GCM",false,["encrypt","decrypt"]);
+async function encTok(t){const iv=crypto.getRandomValues(new Uint8Array(12));return b64u(iv)+"."+b64u(await subtle.encrypt({name:"AES-GCM",iv},await tkey(),enc.encode(t)))}
+async function decTok(s){const[a,b]=s.split(".");return dec.decode(await subtle.decrypt({name:"AES-GCM",iv:ub64(a)},await tkey(),ub64(b)))}
+$("bPub").onclick=async()=>{const m=$("pubMsg");try{
+ const u=$("ghU").value.trim(),r=$("ghR").value.trim(),b=$("ghB").value.trim()||"main";let t=$("ghT").value.trim();const st=rd("rfx5_gh",{});
+ if(t)st.t=await encTok(t);else if(st.t)t=await decTok(st.t);if(!u||!r||!t)throw"GitHub username, repo aur token bharo.";
+ ls.set("rfx5_gh",JSON.stringify({u,r,b,t:st.t}));$("ghT").value="";m.textContent="Publish ho raha hai...";
+ const api=`https://api.github.com/repos/${u}/${r}/contents/config.json`,H={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"};
+ const cur=await fetch(api+"?ref="+encodeURIComponent(b),{headers:H});let sha;if(cur.ok)sha=(await cur.json()).sha;else if(cur.status!==404)throw"GitHub error "+cur.status+" (token ya repo naam check karo)";
+ const body={message:"Rohit FX update",content:btoa(unescape(encodeURIComponent(JSON.stringify(CFG)))),branch:b};if(sha)body.sha=sha;
+ const res=await fetch(api,{method:"PUT",headers:H,body:JSON.stringify(body)});if(!res.ok)throw"Publish fail "+res.status+". Token me Contents: Read and write allow hai?";
+ REMOTE=mk(JSON.parse(JSON.stringify(CFG)));ls.set("rfx5_draft","");m.textContent="Publish ho gaya! 1-10 minute me sabko dikhega."}
+ catch(e){m.textContent=typeof e==="string"?e:"Network error. Internet check karo."}};
+$("bJson").onclick=()=>{$("jOut").value=JSON.stringify(CFG);$("jOut").classList.remove("hidden");$("jOut").select();copy($("jOut").value)};
+$("bReset").onclick=()=>{if(!confirm("Draft hata kar publish wali site par wapas?"))return;ls.set("rfx5_draft","");setCfg(clone(REMOTE));tab("s")};
 $("nGo").onclick=async()=>{
  const e=$("nE").value.trim().toLowerCase(),p=$("nP").value;
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e))return toast("Sahi email likho",true);if(p.length<10)return toast("Password kam se kam 10 characters ka rakho",true);
@@ -382,9 +463,104 @@ $("nGo").onclick=async()=>{
  const ct=await subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(owner.jwk)));
  $("nOut").value="const OWNER="+JSON.stringify({s:b64u(salt),i:b64u(iv),c:b64u(ct),k:OWNER.k,h:await sha(e)})+";";$("nOut").classList.remove("hidden");$("nOut").select();toast("Naya lock taiyar hai. Code me OWNER wali line badlo.")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")["modal","auth","admin"].forEach(i=>$(i).classList.remove("show"))});
+/* config (editable site) */
+const FSEC=document.querySelector("details").parentElement;
+const TX=[["brand","Logo (upar)",()=>document.querySelector("header .brand")],["h_t","Hero heading",()=>document.querySelector(".hero h2")],["h_p","Hero text",()=>document.querySelector(".hero>div:first-child>p")],
+["s1b","Stat 1 bada",()=>document.querySelector(".stats>div:nth-child(1) b")],["s1s","Stat 1 chhota",()=>document.querySelector(".stats>div:nth-child(1) small")],
+["s2b","Stat 2 bada",()=>document.querySelector(".stats>div:nth-child(2) b")],["s2s","Stat 2 chhota",()=>document.querySelector(".stats>div:nth-child(2) small")],
+["s3b","Stat 3 bada",()=>document.querySelector(".stats>div:nth-child(3) b")],["s3s","Stat 3 chhota",()=>document.querySelector(".stats>div:nth-child(3) small")],
+["s4b","Stat 4 bada",()=>document.querySelector(".stats>div:nth-child(4) b")],["s4s","Stat 4 chhota",()=>document.querySelector(".stats>div:nth-child(4) small")],
+["pk_h","Cards heading",()=>document.querySelector("#packs .sh h3")],["pk_p","Cards text",()=>document.querySelector("#packs .sh p")],
+["hw_h","Kaise kaam heading",()=>document.querySelector("#how .sh h3")],
+["st1h","Step 1 title",()=>document.querySelector("#how .steps>.st:nth-child(1) h4")],["st1p","Step 1 text",()=>document.querySelector("#how .steps>.st:nth-child(1) p")],
+["st2h","Step 2 title",()=>document.querySelector("#how .steps>.st:nth-child(2) h4")],["st2p","Step 2 text",()=>document.querySelector("#how .steps>.st:nth-child(2) p")],
+["st3h","Step 3 title",()=>document.querySelector("#how .steps>.st:nth-child(3) h4")],["st3p","Step 3 text",()=>document.querySelector("#how .steps>.st:nth-child(3) p")],
+["vc_h","Virtual card heading",()=>$("vcard").closest("section").querySelector(".sh h3")],["vc_p","Virtual card text",()=>$("vcard").closest("section").querySelector(".sh p")],
+["faq_h","FAQ heading",()=>FSEC.querySelector(".sh h3")],["foot","Footer",()=>document.querySelector("footer")]];
+const TDEF={};TX.forEach(([k,l,f])=>{TDEF[k]=f().innerHTML});
+const FAQ0=[...FSEC.querySelectorAll("details")].map(d=>({q:d.querySelector("summary").innerHTML,a:d.querySelector("p").innerHTML}));
+const defS={upi:UPI_ID,upn:UPI_NAME,wa:OWNER_WA,g:"#00ffa3",b:"#00b4ff",p:"#a855f7",banner:"",css:"",timerEnd:"",timerText:"Limited offer",offpct:"",popOn:"1"};
+const defCp=[{code:"SPIN3",pct:3,on:true},{code:"SPIN5",pct:5,on:true},{code:"RFX10",pct:10,on:false}],defSp=[{label:"3% OFF",code:"SPIN3"},{label:"Try again",code:""},{label:"5% OFF",code:"SPIN5"},{label:"Try again",code:""},{label:"3% OFF",code:"SPIN3"},{label:"Try again",code:""}],defPop=[];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const mk=o=>({t:(o&&o.t)||{},packs:(o&&o.packs&&o.packs.length)?clone(o.packs):defPacks(),faq:(o&&o.faq&&o.faq.length)?clone(o.faq):clone(FAQ0),s:Object.assign({},defS,(o&&o.s)||{}),coupons:Array.isArray(o&&o.coupons)?clone(o.coupons):clone(defCp),spin:(o&&o.spin&&o.spin.length>1)?clone(o.spin):clone(defSp),pop:Array.isArray(o&&o.pop)?clone(o.pop):clone(defPop)});
+let CFG=mk(null),REMOTE=mk(null);PACKS=CFG.packs;
+function applyConfig(){
+ TX.forEach(([k,l,f])=>{const v=CFG.t[k];f().innerHTML=(v!=null&&v!=="")?v:TDEF[k]});
+ const r=document.documentElement.style;["g","b","p"].forEach(c=>r.setProperty("--"+c,CFG.s[c]||defS[c]));
+ let bn=$("bn");if(!bn){bn=document.createElement("div");bn.id="bn";document.body.prepend(bn)}bn.textContent=CFG.s.banner||"";bn.classList.toggle("hidden",!CFG.s.banner);
+ let cs=$("xcss");if(!cs){cs=document.createElement("style");cs.id="xcss";document.head.appendChild(cs)}cs.textContent=CFG.s.css||"";
+ FSEC.querySelectorAll("details").forEach(d=>d.remove());FSEC.insertAdjacentHTML("beforeend",CFG.faq.map(x=>`<details><summary>${x.q}</summary><p>${x.a}</p></details>`).join(""));
+ renderWheel();feat();render()}
+function setCfg(c){CFG=c;PACKS=c.packs;applyConfig()}
+function useDraft(){const d=rd("rfx5_draft",null);setCfg(d?mk(d):clone(REMOTE))}
+function ownerOff(){setCfg(REMOTE)}
+fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){REMOTE=mk(j);if(!owner)setCfg(REMOTE)}}).catch(()=>{});
+/* customer: approval code */
+async function applyCode(raw){
+ raw=raw.replace(/\s+/g,"");if(raw.includes("#a="))raw=raw.split("#a=")[1];if(!raw)throw"Pehle Approval Code paste karo";
+ const[pl,sig,ph]=raw.split(".");if(!pl||!sig)throw"Code galat hai.";
+ const payload=dec.decode(ub64(pl));if(!await subtle.verify({name:"ECDSA",hash:"SHA-256"},await pubKey(),ub64(sig),enc.encode(payload)))throw"Ye code asli nahi hai.";
+ const[v,id,email,price,note,hh]=payload.split("|");if(v!=="A1"&&v!=="A2")throw"Code ka version galat hai.";
+ let img="";if(v==="A2"&&hh&&hh!=="-"){if(!ph)throw"Code poora paste nahi hua (photo wala hissa kam hai).";const b=ub64(ph);if(await shaB(b)!==hh)throw"Photo code se match nahi hui.";let s="";b.forEach(x=>s+=String.fromCharCode(x));img="data:image/jpeg;base64,"+btoa(s)}
+ const nt=v==="A2"?(note||""):"";
+ if(email==="guest"){const l=G(),o=l.find(x=>x.id===id);if(!o)throw"Ye order is phone par nahi mila.";if(String(o.price)!==price)throw"Amount match nahi hua.";o.status="approved";if(nt)o.note=nt;if(img)o.img=img;saveG(l);render();return"Owner ka message aa gaya!"}
+ if(email!==me)throw"Ye code kisi aur account ka hai. Pehle us account se login karo.";
+ const o=U().orders.find(x=>x.id===id);if(!o)throw"Is account me ye order nahi mila (order isi phone par banana hota hai).";
+ if(String(o.price)!==price)throw"Amount match nahi hua.";
+ if(o.status!=="pending"){if(v==="A2"&&(nt||img)){commit(u=>{const x=u.orders.find(q=>q.id===id);if(nt)x.note=nt;if(img)x.img=img});render();return"Owner ka message aa gaya!"}throw"Ye order pehle hi approve ho chuka hai."}
+ const before=U().credit;
+ commit(u=>{const x=u.orders.find(q=>q.id===id);x.status="approved";if(nt)x.note=nt;if(img)x.img=img;u.credit+=x.dia;if(!u.card)u.card="7777 "+Array.from({length:3},()=>1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000).join(" ")});
+ render();countTo(U().credit);const p=$("pill");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");window.scrollTo({top:0,behavior:"smooth"});return"+"+fmt(U().credit-before)+" credit add ho gaya!"}
+$("apBtn").onclick=async()=>{try{const m=await applyCode($("apIn").value);$("apIn").value="";toast(m)}catch(e){toast(typeof e==="string"?e:"Code padh nahi paya. Poora code paste karo.",true)}};
+if(location.hash.startsWith("#a=")){$("apIn").value=location.hash.slice(3);history.replaceState(null,"",location.pathname);setTimeout(()=>{if(me||G().length)$("apBtn").click();else toast("Login karo, fir Approval Code wale box me apply dabao.",true)},2500)}
+/* offers, spin, popup, tracker, whatsapp, app install */
+const offOn=()=>+CFG.s.offpct>0&&CFG.s.timerEnd&&new Date(CFG.s.timerEnd).getTime()>Date.now();
+const eff=p=>offOn()?Math.max(1,Math.round(p.price*(1-CFG.s.offpct/100))):p.price;
+const cpOf=c=>{c=String(c||"").trim().toUpperCase();return c&&CFG.coupons.find(x=>x.on!==false&&String(x.code).toUpperCase()===c)};
+let cur={p:0,cp:""};
+function setAmt(){$("mAmt").textContent="PAY ₹"+fmt(cur.p)+(cur.cp?" (coupon "+cur.cp+")":"");$("upiBtn").href="upi://pay?pa="+encodeURIComponent(CFG.s.upi||UPI_ID)+"&pn="+encodeURIComponent(CFG.s.upn||UPI_NAME)+"&am="+cur.p+".00&cu=INR&tn="+encodeURIComponent("RohitFX "+sel.name+" card")}
+function tryCpn(silent){const code=$("cpIn").value.trim().toUpperCase(),m=$("cpMsg"),c=cpOf(code);
+ if(!c){cur.cp="";cur.p=eff(sel);m.className="msg";m.textContent=(code&&!silent)?"Ye coupon galat hai.":""}
+ else{cur.cp=String(c.code).toUpperCase();cur.p=Math.max(1,Math.round(eff(sel)*(1-c.pct/100)));m.className="msg ok";m.textContent="✓ "+c.pct+"% off lag gaya";ls.set("rfx6_cpn",cur.cp)}
+ setAmt()}
+$("cpGo").onclick=()=>tryCpn(false);
+function warnOf(o){const w=[],pk=CFG.packs.find(x=>x.name===o.n),c=o.c?cpOf(o.c):null;if(o.c&&!c)w.push("Coupon "+esc(o.c)+" valid nahi hai.");
+ if(pk){const exp=Math.max(1,Math.round(eff(pk)*(1-(c?c.pct:0)/100)));if(o.p<exp)w.push("Amount kam hai! Abhi ke rate se ₹"+fmt(exp)+" hona chahiye.")}
+ return w.length?'<p class="er mt">⚠ '+w.join(" ")+"</p>":""}
+const trk=o=>{const d=o.status==="approved"?3:1;return'<div class="trk">'+["Order mila","Owner check kar raha hai","Approved ✓"].map((s,k)=>`<i class="${k<d?"d":(k===d?"a":"")}"><b></b>${s}</i>`).join("")+"</div>"};
+/* countdown + whatsapp */
+function tickCd(){const c=$("cdb");if(!c)return;const end=CFG.s.timerEnd?new Date(CFG.s.timerEnd).getTime():0,left=end-Date.now();
+ if(!(left>0)){if(!c.classList.contains("hidden")){c.classList.add("hidden");render()}return}
+ const p2=x=>String(x).padStart(2,"0");c.classList.remove("hidden");
+ c.textContent="⏳ "+(CFG.s.timerText||"Offer")+(+CFG.s.offpct>0?" - "+CFG.s.offpct+"% OFF":"")+"  •  "+p2(Math.floor(left/3600000))+":"+p2(Math.floor(left%3600000/60000))+":"+p2(Math.floor(left%60000/1000))+" baaki"}
+function feat(){let a=$("waf");if(!a){a=document.createElement("a");a.id="waf";a.target="_blank";a.rel="noopener";a.setAttribute("aria-label","WhatsApp");a.textContent="💬";document.body.appendChild(a)}
+ const n=(CFG.s.wa||"").replace(/\D/g,"");a.classList.toggle("hidden",!n);a.href="https://wa.me/"+n+"?text="+encodeURIComponent("Hi Rohit FX, mujhe diamond card chahiye.");
+ let c=$("cdb");if(!c){c=document.createElement("div");c.id="cdb";$("bn").after(c)}tickCd()}
+setInterval(tickCd,1000);
+/* spin */
+let wrot=0;
+function renderWheel(){const sp=CFG.spin,n=sp.length,deg=360/n,W=$("wd");
+ W.style.background="conic-gradient("+sp.map((x,i)=>`hsl(${(i*57+160)%360} 70% ${i%2?22:30}%) ${i*deg}deg ${(i+1)*deg}deg`).join(",")+")";
+ W.innerHTML=sp.map((x,i)=>`<span style="transform:rotate(${(i+.5)*deg-90}deg) translate(46px,-7px)">${esc(x.label)}</span>`).join("");
+ const used=ls.get("rfx6_spin")===new Date().toDateString();$("spBtn").disabled=used;$("spBtn").textContent=used?"KAL PHIR GHUMAO":"GHUMAO!"}
+$("spBtn").onclick=()=>{const sp=CFG.spin,n=sp.length,deg=360/n,i=Math.floor(Math.random()*n);$("spBtn").disabled=true;ls.set("rfx6_spin",new Date().toDateString());
+ wrot=wrot-wrot%360+360*6+(360-(i+.5)*deg);$("wd").style.transform="rotate("+wrot+"deg)";
+ setTimeout(()=>{const pz=sp[i],c=pz.code&&cpOf(pz.code),r=$("spRes");
+  if(c){ls.set("rfx6_cpn",String(c.code).toUpperCase());r.innerHTML="🎉 Mubarak! <b>"+esc(pz.label)+"</b> jeete. Coupon <b>"+esc(String(c.code).toUpperCase())+"</b> payment ke time apne aap lag jayega."}
+  else r.textContent="Is baar kismat nahi. Kal phir try karo!";$("spBtn").textContent="KAL PHIR GHUMAO"},4400)};
+/* live popup (owner ke daale hue naam) */
+function popLoop(){const l=CFG.pop;if(CFG.s.popOn==="0"||!l.length)return;const x=l[Math.floor(Math.random()*l.length)];let e=$("lpop");if(!e){e=document.createElement("div");e.id="lpop";document.body.appendChild(e)}
+ e.innerHTML="🔥 <b>"+esc(x.n)+"</b> ne abhi <b>"+esc(x.c)+"</b> card liya<small>"+(1+Math.floor(Math.random()*9))+" min pehle</small>";e.classList.add("show");setTimeout(()=>e.classList.remove("show"),4500)}
+setTimeout(()=>{popLoop();setInterval(popLoop,14000)},10000);
+/* app install */
+(()=>{try{const mkI=z=>{const c=document.createElement("canvas");c.width=c.height=z;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,z,z);g.addColorStop(0,"#00b4ff");g.addColorStop(1,"#00ffa3");x.fillStyle="#04060c";x.fillRect(0,0,z,z);x.fillStyle=g;x.fillRect(z*.12,z*.12,z*.76,z*.76);x.fillStyle="#00130d";x.font="900 "+z*.3+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("RFX",z/2,z/2);return c.toDataURL("image/png")};
+ const man={name:"Rohit FX",short_name:"Rohit FX",start_url:location.origin+location.pathname,display:"standalone",background_color:"#04060c",theme_color:"#04060c",icons:[{src:mkI(192),sizes:"192x192",type:"image/png"},{src:mkI(512),sizes:"512x512",type:"image/png"}]};
+ const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:"application/manifest+json"}));document.head.appendChild(l)}catch(e){}
+ let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e});
+ const cta=document.querySelector(".cta");if(cta){const b=document.createElement("button");b.className="btn gh sm";b.id="bInst";b.textContent="📲 APP INSTALL";b.onclick=()=>{if(dp){dp.prompt();dp=null}else toast("Chrome menu (⋮) me 'Add to Home screen' dabao.")};cta.appendChild(b)}})();
 /* boot */
 for(let k=0;k<16;k++){const s=document.createElement("i");s.className="sp";s.style.cssText="--x:"+Math.floor(Math.random()*96)+"%;--s:"+(4+Math.floor(Math.random()*6))+"px;--d:"+(3+Math.random()*3).toFixed(1)+"s;--w:"+(Math.random()*4).toFixed(1)+"s";$("sparks").appendChild(s)}
-render();
+applyConfig();
 {const s=ls.get("rfx4_session");if(s&&users()[s]){me=s;shown=U().credit;$("cTop").textContent=fmt(shown);render()}}
 const msgs=["STARTING ENGINE","LOADING CARDS","SECURING PAYMENT","READY TO PLAY"];let pr=0;
 const iv=setInterval(()=>{pr=Math.min(100,pr+Math.random()*14+6);$("bar").style.width=pr+"%";$("lp").textContent=Math.floor(pr)+"%";$("lt").textContent=msgs[Math.min(3,Math.floor(pr/26))];if(pr>=100){clearInterval(iv);setTimeout(()=>$("loader").classList.add("hide"),450)}},300);
