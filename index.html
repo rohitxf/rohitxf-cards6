@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04060c">
+<title>Rohit FX - Free Fire Diamond Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#00ffa3;--b:#00b4ff;--p:#a855f7;--bg:#04060c;--c:#0b1222;--l:#17253f;--t:#e8f0ff;--m:#8fa5c8;--r:#ff4d7a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--t);font:500 16px/1.5 'Rajdhani',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;background-image:linear-gradient(#0a1a2c50 1px,transparent 1px),linear-gradient(90deg,#0a1a2c50 1px,transparent 1px);background-size:36px 36px}
+h1,h2,h3,h4,.brand,.dnum,.num,.btn,.amt,.avatar{font-family:'Orbitron',sans-serif}
+.hidden{display:none!important}
+section{padding:22px 16px;max-width:960px;margin:auto}
+.sh{margin-bottom:14px}.sh h3{font-size:17px;color:var(--g);letter-spacing:2px;text-shadow:0 0 12px #00ffa366}.sh p{color:var(--m);font-size:14px}
+.glow{color:var(--g);text-shadow:0 0 14px var(--g)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font-family:inherit}
+/* loader */
+#loader{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 32%,#0b2a4a,#03050a 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;transition:opacity .8s,visibility .8s,transform .8s}
+#loader.hide{opacity:0;visibility:hidden;transform:scale(1.1)}
+#loader:before{content:"";position:absolute;left:-60%;right:-60%;bottom:-12%;height:58%;background-image:linear-gradient(#00b4ff40 1px,transparent 1px),linear-gradient(90deg,#00b4ff40 1px,transparent 1px);background-size:46px 46px;transform:perspective(320px) rotateX(64deg);animation:gm 1.6s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 65%);mask-image:linear-gradient(transparent,#000 65%)}
+@keyframes gm{to{background-position:0 46px}}
+.lpulse{position:absolute;top:36%;left:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:2px solid #00ffa366;animation:lp 2.4s ease-out infinite}.lpulse.b{animation-delay:1.2s;border-color:#00b4ff66}
+@keyframes lp{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.sp{position:absolute;bottom:-14px;left:var(--x);width:var(--s);height:var(--s);background:var(--g);transform:rotate(45deg);box-shadow:0 0 10px var(--g);opacity:0;animation:spu var(--d) linear infinite;animation-delay:var(--w)}
+@keyframes spu{12%{opacity:.9}100%{transform:translateY(-112vh) rotate(225deg);opacity:0}}
+.lcard{position:relative;width:min(300px,78vw);perspective:900px;z-index:2}
+.lcard .cardart{animation:lin 1s cubic-bezier(.2,.8,.2,1) both,lsw 4s ease-in-out 1s infinite alternate;box-shadow:0 0 60px #00b4ff88,0 0 0 1px #ffffff22}
+@keyframes lin{from{transform:rotateY(-100deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes lsw{from{transform:rotateY(-14deg) rotateX(4deg)}to{transform:rotateY(14deg) rotateX(-3deg)}}
+#loader h1{position:relative;z-index:2;font-size:26px;letter-spacing:7px;animation:lt1 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lt1{from{letter-spacing:.9em;opacity:0}to{letter-spacing:7px;opacity:1}}
+.ltag{position:relative;z-index:2;color:var(--m);font-size:13px;letter-spacing:3px;margin-top:-6px}
+.lbar{position:relative;z-index:2;width:260px;height:7px;background:#12203a;border-radius:9px;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--g),var(--p));box-shadow:0 0 14px var(--g);transition:width .3s}
+.lrow{position:relative;z-index:2;display:flex;justify-content:space-between;width:260px;font-size:12px;color:var(--m);letter-spacing:1px;margin-top:-8px}.lrow b{color:var(--g);font-family:Orbitron,sans-serif}
+/* header */
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#050913ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--l)}
+.brand{font-weight:900;letter-spacing:3px;font-size:16px}
+.hr{display:flex;align-items:center;gap:10px;position:relative}.hb{display:flex;gap:8px;align-items:center}
+.credit{display:flex;align-items:center;gap:8px;background:#06241c;border:1px solid var(--g);color:var(--g);padding:6px 14px;border-radius:30px;font-weight:700;box-shadow:0 0 14px #00ffa340}
+.credit small{color:#7fd9b9;font-size:11px;letter-spacing:1px}.credit.pop{animation:pop .7s}@keyframes pop{40%{transform:scale(1.22);box-shadow:0 0 30px var(--g)}}
+.avatar{width:38px;height:38px;border-radius:50%;border:1px solid var(--p);background:linear-gradient(135deg,#2a0f4a,#7b3ad6);color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 0 14px #a855f755}
+.menu{position:absolute;right:0;top:48px;width:210px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:12px;box-shadow:0 20px 50px #000b;z-index:40}
+.menu b{display:block}.menu small{color:var(--m);word-break:break-all}
+.menu button{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--r);background:none;color:var(--r);font:700 14px Rajdhani,sans-serif;cursor:pointer}
+.menu button.ad{border-color:var(--p);color:#d9b8ff}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,var(--b),var(--g));color:#00130d;font-weight:700;font-size:12px;letter-spacing:1px;border:0;padding:13px 20px;border-radius:12px;cursor:pointer;box-shadow:0 0 22px #00ffa355;text-decoration:none}
+.btn:active{transform:scale(.97)}.btn.full{width:100%}.btn:disabled{opacity:.6}.btn.sm{padding:9px 14px;font-size:11px}
+.btn.gh{background:transparent;color:var(--g);border:1px solid var(--g);box-shadow:none}
+.btn.upi{background:linear-gradient(90deg,#6f2cf5,#a855f7);color:#fff;box-shadow:0 0 22px #a855f755}
+.btn.wa{background:#1fa855;color:#fff;box-shadow:none}.btn.red{background:var(--r);color:#fff;box-shadow:none}
+/* hero */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-top:30px}
+.hero h2{font-size:24px;line-height:1.3;font-weight:900}.hero p{color:var(--m);max-width:440px;margin:12px 0 18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.hc{width:100%;max-width:300px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stats div{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px 8px;text-align:center}
+.stats b{display:block;color:var(--g);font:700 16px Orbitron,sans-serif}.stats small{color:var(--m)}
+.float{animation:flt 4s ease-in-out infinite}@keyframes flt{50%{transform:translateY(-8px) rotate(-1deg)}}
+/* card art (photo based) */
+.cardart{position:relative;aspect-ratio:1.588;border-radius:5%/7.6%;overflow:hidden;container-type:inline-size;isolation:isolate;box-shadow:0 0 24px var(--sh,#1a6dff66),0 0 0 1px #ffffff14}
+.cardart:before{content:"";position:absolute;inset:0;z-index:-1;background:url(data:image/webp;base64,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) center/100% 100%;filter:hue-rotate(var(--hr,0deg)) saturate(1.15)}
+.cardart:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff22 48%,transparent 60%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{55%,100%{transform:translateX(120%)}}
+.cardart>span{position:absolute;display:block;white-space:nowrap;font-family:Orbitron,sans-serif}
+.cb1{left:5.7%;top:9.5%;font-size:12px;font-size:5.4cqw;font-weight:700;letter-spacing:.12em;color:#e8f6ff;text-shadow:0 0 .8cqw #7fd4ff,0 0 2.4cqw #1a8cff}
+.cb2{left:31%;top:23.5%;font-size:8px;font-size:2.7cqw;letter-spacing:.2em;color:#bfe6ff}
+.lab1,.lab2,.lab3{font-size:7px;font-size:2.5cqw;letter-spacing:.18em;color:#8fb4dc}
+.lab1{left:5.7%;top:38.5%}
+.dnum{left:5.7%;top:43.5%;font-size:15px;font-size:8.6cqw;font-weight:700;letter-spacing:.05em;color:#fff;text-shadow:0 0 1cqw #7fd4ff,0 0 3cqw #1a8cff}
+.dnum.sm{font-size:12px;font-size:5.3cqw;letter-spacing:.1em}
+.lab2{left:5.7%;top:67%}.val2{left:5.7%;top:73%;max-width:56%;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-size:4.4cqw;letter-spacing:.14em;color:#e8f2ff}
+.lab3{right:6%;top:67%}.val3{right:6%;top:73%;font-size:11px;font-size:5cqw;font-weight:700;color:#ffd35a;text-shadow:0 0 1cqw #b8860b}
+.mycard{max-width:360px;margin:auto}.gate{text-align:center;color:var(--m);font-size:14px;margin-top:14px}.gate .btn{margin-top:10px}
+a#bOpt{color:var(--g);font-weight:700}
+/* packs */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px}
+.chip2{flex:none;padding:8px 16px;border-radius:30px;border:1px solid var(--l);background:var(--c);color:var(--m);font:700 14px Rajdhani,sans-serif;cursor:pointer}
+.chip2.on{background:var(--g);color:#00130d;border-color:var(--g);box-shadow:0 0 14px #00ffa355}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pack{background:linear-gradient(160deg,#0f1c35,var(--c));border:1px solid var(--l);border-radius:16px;padding:10px;position:relative}.pack .cardart{margin-bottom:10px}
+.pi{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.pi span{font-size:12px;color:var(--m)}.pi b{font-size:19px}
+.pack button{width:100%;padding:10px;border:0;border-radius:9px;background:var(--g);color:#00130d;font:700 15px Rajdhani,sans-serif;cursor:pointer}
+.badge{position:absolute;top:16px;left:16px;z-index:3;background:#ff2d6f;color:#fff;font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:20px}
+/* steps, orders, faq */
+.steps{display:grid;gap:10px}.st{display:flex;gap:14px;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:14px}
+.st em{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--g);color:var(--g);display:flex;align-items:center;justify-content:center;font:700 14px Orbitron,sans-serif;font-style:normal}
+.st h4{font-size:13px;letter-spacing:1px}.st p{color:var(--m);font-size:14px}
+.o{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}
+.or{display:flex;justify-content:space-between;gap:10px}.or small{color:#7f93b5}.or>span:last-child{text-align:right}.o b{color:var(--g)}
+.sb{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:2px 10px;border-radius:20px;border:1px solid var(--l);margin-top:4px}
+.sb.pending{color:#ffc857;border-color:#ffc857}.sb.approved{color:var(--g);border-color:var(--g)}
+.oa{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.oa .btn{padding:9px 12px;font-size:11px}
+.apbox{background:var(--c);border:1px dashed var(--p);border-radius:14px;padding:14px;margin-bottom:12px}.apbox p{color:var(--m);font-size:13px;margin-bottom:8px}
+.empty{color:#6b7e9f}
+details{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:13px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--g);font-size:20px;line-height:1}details[open] summary::after{content:"−"}
+details p{margin-top:8px;color:var(--m);font-size:14px}
+footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;border-top:1px solid var(--l);margin-top:20px}footer b{display:block;font-family:Orbitron,sans-serif;letter-spacing:3px;color:var(--t);margin-bottom:6px}
+/* modals + forms */
+.modal{position:fixed;inset:0;background:#000c;z-index:150;display:none;align-items:flex-end;justify-content:center;padding:0}.modal.show{display:flex}
+.box{background:var(--c);border:1px solid var(--g);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:440px;max-height:95vh;overflow:auto;padding:18px 18px 24px;text-align:center;position:relative;animation:up .3s;box-shadow:0 0 40px #00ffa333}
+.box.wide{max-width:560px;text-align:left}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.x{position:absolute;right:12px;top:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;z-index:5}
+.box .cardart{max-width:260px;margin:6px auto 10px}
+.amt{color:var(--g);font-size:21px;font-weight:900;text-shadow:0 0 12px #00ffa388}.pf{color:var(--m);font-size:13px;margin:2px 0 10px}.pf b{color:var(--t)}
+.qrw{width:210px;height:210px;margin:auto;background:#fff;border-radius:16px;padding:6px;box-shadow:0 0 30px #00ffa344}.qrw img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.qrr{display:flex;gap:8px;margin:12px 0 4px}.qrr .btn{flex:1;padding:12px 8px;font-size:11px}
+.hint{display:block;font-size:12px;color:var(--m);margin:8px 0}
+.box input[type=text],.box input[type=tel],.box textarea{width:100%;margin-top:8px;padding:12px;border-radius:10px;border:1px solid var(--l);background:#070c18;color:#fff;font:600 15px Rajdhani,sans-serif;outline:0}
+.box textarea{resize:vertical;font:600 12px ui-monospace,Menlo,monospace;word-break:break-all}.box input:focus,.box textarea:focus{border-color:var(--g)}
+.dv{display:flex;align-items:center;gap:10px;color:var(--m);font-size:12px;margin:14px 0 4px;letter-spacing:2px}.dv:before,.dv:after{content:"";flex:1;height:1px;background:var(--l)}
+.acard{position:relative;width:100%;max-width:400px;background:linear-gradient(160deg,#0f1b34,#0a1226);border:1px solid #1f3a5f;border-radius:22px;padding:26px 22px 22px;box-shadow:0 20px 70px #000b,0 0 60px #00ffa322;animation:rise .5s cubic-bezier(.2,.8,.2,1);max-height:94vh;overflow:auto}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+#auth{align-items:center;padding:16px}
+.alogo{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px}.alogo svg{width:60px;height:60px;filter:drop-shadow(0 0 12px var(--g))}
+.alogo h2{font-size:20px;letter-spacing:5px}.alogo p{color:var(--m);font-size:14px;text-align:center}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#070c18;border:1px solid var(--l);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--m);font:700 15px Rajdhani,sans-serif;padding:10px;cursor:pointer}.seg button.on{color:#00130d}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:linear-gradient(90deg,var(--b),var(--g));box-shadow:0 0 16px #00ffa355;transition:transform .3s}.seg.su i{transform:translateX(100%)}
+.fld{position:relative;margin-bottom:12px}.fld>svg.i{position:absolute;left:13px;top:15px;color:var(--m);pointer-events:none}
+.fld input{width:100%;background:#070c18;border:1px solid var(--l);border-radius:12px;padding:14px 44px 14px 42px;color:var(--t);font:600 16px Rajdhani,sans-serif;outline:0}
+.fld input:focus{border-color:var(--g);box-shadow:0 0 0 3px #00ffa31f}.fld.bad input{border-color:var(--r)}
+.eye{position:absolute;right:6px;top:6px;width:38px;height:38px;border:0;background:none;color:var(--m);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.msg{color:var(--r);font-size:13px;margin:-4px 2px 8px;min-height:16px}
+.meter{display:flex;gap:5px;margin:-2px 2px 12px}.meter i{flex:1;height:4px;border-radius:4px;background:var(--l)}.meter i.o1{background:#ff4d7a}.meter i.o2{background:#ffc857}.meter i.o3{background:var(--g)}
+.an{display:flex;gap:8px;color:var(--m);font-size:12px;margin-top:14px;line-height:1.4}.an svg.i{width:16px;height:16px;color:var(--g);margin-top:1px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.kp div{background:#070c18;border:1px solid var(--l);border-radius:10px;padding:10px 4px;text-align:center}.kp b{display:block;color:var(--g);font-family:Orbitron,sans-serif;font-size:15px}.kp small{color:var(--m);font-size:11px}
+.det{background:#070c18;border:1px solid var(--l);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}.det div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.det span{color:var(--m)}.det b{word-break:break-all;text-align:right}
+.ok{color:var(--g)}.er{color:var(--r)}.mt{margin-top:10px}.h4{font-size:13px;letter-spacing:2px;color:var(--p);margin:18px 0 4px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);background:var(--g);color:#00130d;font-weight:700;padding:12px 20px;border-radius:30px;z-index:400;transition:.4s;max-width:90%;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}#toast.bad{background:var(--r);color:#fff}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}.steps{grid-template-columns:repeat(3,1fr)}.hero{flex-direction:row;text-align:left;justify-content:space-between}.hero>div:first-child{max-width:430px}.cta{justify-content:flex-start}.hero h2{font-size:32px}.stats{grid-template-columns:repeat(4,1fr)}.modal{align-items:center;padding:16px}.box{border-radius:22px;border-bottom:1px solid var(--g)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loader" role="status"><div class="lpulse"></div><div class="lpulse b"></div><div id="sparks"></div><div class="lcard"><div class="cardart"><span class="cb1">ROHIT FX</span><span class="cb2">DIAMOND CARD</span><span class="lab1">DIAMONDS</span><span class="dnum">4,10,000</span><span class="lab2">CARD</span><span class="val2">LEGEND</span><span class="lab3">VALUE</span><span class="val3">₹10,000</span></div></div><h1>ROHIT <span class="glow">FX</span></h1><div class="ltag">FREE FIRE DIAMOND CARDS</div><div class="lbar"><i id="bar"></i></div><div class="lrow"><span id="lt">STARTING ENGINE</span><b id="lp">0%</b></div></div>
+
+<header>
+  <div class="brand">ROHIT <span class="glow">FX</span></div>
+  <div class="hr">
+    <div class="hb" id="guestBox"><button class="btn gh sm" id="bLogin">Login</button><button class="btn sm" id="bSignup">Sign up</button></div>
+    <div class="hb hidden" id="userBox"><div class="credit" id="pill"><small>CREDIT</small><span id="cTop">0</span></div><button class="avatar" id="av" aria-label="Account menu">R</button>
+      <div class="menu hidden" id="menu"><b id="mName">-</b><small id="mMail"></small><button class="ad hidden" id="bAdmin">Admin Panel</button><button id="bOut">Logout</button></div></div>
+  </div>
+</header>
+
+<section class="hero"><div><h2>Free Fire ke <span class="glow">Diamond Cards</span>, ek tap me</h2><p>Apna card chuno, UPI se pay karo aur order bhejo. Bina account ke bhi kharid sakte ho. Account banaoge to credit aur virtual card bhi milega.</p><div class="cta"><a href="#packs" class="btn">CARDS DEKHO</a><a href="#how" class="btn gh">KAISE KAAM KARTA HAI</a></div></div><div class="hc"><div class="float" id="heroCard"></div></div></section>
+<section><div class="stats"><div><b>₹500+</b><small>Se shuru</small></div><div><b>20</b><small>Card options</small></div><div><b>UPI</b><small>Safe payment</small></div><div><b>24x7</b><small>Support</small></div></div></section>
+
+<section id="packs"><div class="sh"><h3>APNA CARD CHUNO</h3><p>Jitna bada card, utne zyada diamonds.</p></div>
+<div class="chips" id="chips"><button class="chip2 on" data-f="all">Sabhi</button><button class="chip2" data-f="s">Starter</button><button class="chip2" data-f="p">Pro</button><button class="chip2" data-f="e">Elite</button></div><div class="grid" id="grid"></div></section>
+
+<section id="how"><div class="sh"><h3>KAISE KAAM KARTA HAI</h3></div><div class="steps">
+<div class="st"><em>1</em><div><h4>CARD CHUNO + PAY</h4><p>Card chuno aur QR ya UPI app se pay karo. Account banana optional hai.</p></div></div>
+<div class="st"><em>2</em><div><h4>ORDER CODE BHEJO</h4><p>UTR bharo, Order Code owner ko WhatsApp par bhejo aur saath me payment screenshot.</p></div></div>
+<div class="st"><em>3</em><div><h4>APPROVAL CODE DAALO</h4><p>Owner payment check karke Approval Code bhejta hai. Use daalte hi credit mil jaata hai.</p></div></div></div></section>
+
+<section><div class="sh"><h3>TUMHARA VIRTUAL CARD</h3><p>Pehla order approve hone ke baad card ban jaata hai.</p></div><div class="mycard"><div class="cardart" id="vcard"><span class="cb1">ROHIT FX</span><span class="cb2">VIRTUAL CARD</span><span class="lab1">CARD NUMBER</span><span class="dnum sm" id="cNum">•••• •••• •••• ••••</span><span class="lab2">CARD HOLDER</span><span class="val2" id="cName">GUEST</span><span class="lab3">CREDIT</span><span class="val3" id="cBal">0</span></div>
+<div class="gate" id="gate">Virtual card aur credit chahiye to account banao (optional hai, bina account ke bhi kharid sakte ho).<br><button class="btn sm" id="bGate">SIGN UP KARO</button></div></div></section>
+
+<section id="ordSec" class="hidden"><div class="sh"><h3>MERE ORDERS</h3></div>
+<div class="apbox" id="apBox"><p>Owner ne Approval Code diya hai? Yahan paste karo:</p><div class="qrr"><input id="apIn" type="text" placeholder="Approval Code" autocomplete="off" style="flex:2;padding:12px;border-radius:10px;border:1px solid var(--l);background:#070c18;color:#fff;font:600 13px ui-monospace,monospace"><button class="btn sm" id="apBtn" style="flex:1">APPLY</button></div></div>
+<div id="orders"></div></section>
+
+<section><div class="sh"><h3>AKSAR POOCHE JAANE WALE SAWAL</h3></div>
+<details><summary>Kya account banana zaroori hai?</summary><p>Nahi, optional hai. Bina account ke Buy now dabake order bhej sakte ho, owner payment check karke tumhare Free Fire UID par diamonds bhej dega. Account banane par credit aur virtual card bhi milta hai.</p></details>
+<details><summary>Credit kab milta hai?</summary><p>Order Code owner ko bhejo. Owner payment check karke Approval Code deta hai. Wo code "Mere Orders" me daalte hi credit add ho jaata hai.</p></details>
+<details><summary>UTR number kahan milta hai?</summary><p>PhonePe me payment ke baad Transaction Details kholo. Wahan 12 digit ka UTR likha hota hai.</p></details>
+<details><summary>QR scan nahi ho raha?</summary><p>Ek hi phone me QR scan nahi hota. "UPI app se pay karo" dabao, ya QR save karke PhonePe me Scan from gallery use karo.</p></details>
+<details><summary>Mera account kahan save hota hai?</summary><p>Account aur credit isi phone ke browser me save hote hain. Browser data clear karne ya doosre phone par jaane se ye nahi milenge.</p></details></section>
+<footer><b>ROHIT FX</b>Free Fire Garena ka trademark hai. Ye site Garena se juda nahi hai.<br>© Rohit FX</footer>
+
+<!-- login / sign up -->
+<div id="auth" class="modal" role="dialog" aria-modal="true"><div class="acard"><button class="x" id="aX" aria-label="Band karo">✕</button>
+<div class="alogo"><svg viewBox="0 0 100 100"><polygon points="50,5 90,27 90,73 50,95 10,73 10,27" fill="none" stroke="#00ffa3" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-size="32" font-weight="900" font-family="Orbitron,sans-serif" fill="#00ffa3">FX</text></svg><h2>ROHIT <span class="glow">FX</span></h2><p id="aSub"></p></div>
+<div class="seg" id="seg"><i></i><button id="tL" class="on">Login</button><button id="tS">Sign up</button></div>
+<form id="aForm" novalidate>
+<div class="fld" id="fE"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="iE" type="email" placeholder="Email" maxlength="120" autocomplete="email"></div>
+<div class="fld" id="fP"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="iP" type="password" placeholder="Password" maxlength="100" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Password dikhao"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div class="meter hidden" id="meter"><i></i><i></i><i></i></div><div class="msg" id="aMsg" role="alert"></div>
+<button class="btn full" type="submit" id="aBtn">LOGIN KARO</button></form>
+<div class="an"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Password hash karke isi phone me save hota hai, kisi ko bheja nahi jaata.</span></div></div></div>
+
+<!-- payment -->
+<div id="modal" class="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mX" aria-label="Band karo">✕</button>
+<div id="mCard"></div><div class="amt" id="mAmt"></div><div class="pf">Account: <b id="mWho"></b></div>
+<div id="payForm"><div class="qrw"><img id="qrImg" alt="PhonePe QR" width="198" height="198"></div>
+<div class="qrr"><a class="btn upi" id="upiBtn" href="#">UPI APP SE PAY KARO</a><a class="btn gh" id="qrSave" download="rohitfx-qr.png" href="#">QR SAVE KARO</a></div>
+<small class="hint">Ek hi phone me ho to "UPI app se pay karo" dabao. Dusre phone se ho to QR scan karo.</small>
+<div class="dv">PAYMENT KE BAAD</div>
+<input type="tel" id="fUid" placeholder="Free Fire UID (diamonds yahin aayenge)" inputmode="numeric" maxlength="12" autocomplete="off">
+<input type="tel" id="fUtr" placeholder="UTR / Transaction ID (12 digit)" inputmode="numeric" maxlength="12" autocomplete="off">
+<button class="btn full mt" id="mGo">ORDER BANAO</button><p class="hint" id="optAcc">Account optional hai. <a href="#" id="bOpt">Sign up karo</a> to credit aur virtual card bhi milega.</p></div>
+<div id="payDone" class="hidden"><div class="dv">ORDER BAN GAYA</div><p class="hint" id="dsteps"></p>
+<textarea id="oCode" rows="4" readonly></textarea><div class="oa" style="justify-content:center"><button class="btn sm" id="oCopy">CODE COPY KARO</button><a class="btn sm wa" id="oWa" target="_blank" rel="noopener">WHATSAPP PAR BHEJO</a></div></div></div></div>
+
+<!-- owner admin panel -->
+<div id="admin" class="modal" role="dialog" aria-modal="true"><div class="box wide"><button class="x" id="adX" aria-label="Band karo">✕</button>
+<h3 class="glow" style="font-size:16px;letter-spacing:3px">OWNER PANEL</h3><p class="hint">Is phone par kiye gaye approvals ka hisaab.</p>
+<div class="kp"><div><b id="kN">0</b><small>Approved</small></div><div><b id="kR">₹0</b><small>Kamai</small></div><div><b id="kD">0</b><small>Diamonds</small></div></div>
+<div class="h4">ORDER CODE CHECK KARO</div><textarea id="adIn" rows="3" placeholder="Customer ka Order Code (RFX1....) yahan paste karo"></textarea>
+<div class="oa"><button class="btn sm" id="adCheck">CHECK KARO</button><button class="btn sm gh" id="adClear">CLEAR</button></div>
+<div id="adDet"></div>
+<div class="h4">APPROVALS</div><div id="adLog"></div>
+<div class="h4">OWNER PASSWORD BADLO</div><p class="hint">Naya email + password daalo, naya lock banega. Use code me <b>OWNER</b> wali line ki jagah paste karo.</p>
+<div class="fld"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="nE" type="email" placeholder="Naya owner email" autocomplete="off"></div>
+<div class="fld"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="nP" type="password" placeholder="Naya password (10+ characters)" autocomplete="new-password"></div>
+<button class="btn sm" id="nGo">NAYA LOCK BANAO</button><textarea id="nOut" rows="4" class="hidden" readonly></textarea>
+<div class="oa mt"><button class="btn sm red" id="adOut">OWNER LOGOUT</button></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ====== SETTINGS (yahan badal sakte ho) ====== */
+const UPI_ID="9696344152@axl", UPI_NAME="Kamlesh";
+const OWNER_WA="";   /* apna WhatsApp number country code ke saath, jaise 919876543210 (khali chhodo to customer khud contact chunega) */
+const OWNER={"s":"OXrQEbIU-JeH6lrddFvTnA","i":"D8bO1rZeGktnwfCO","c":"IDgeBIVPHdhEQEcr8IK5Dwbux-NA8VlpsND22L0dkn2HJZfIxMJdeMhx5UmQ6yLwayuAsU27l8PWmtSRouBS68EPRhtTf_tTisDMr5Xoa8eL3dC_Cy6fXpHaHO2wvBGbe5SoD2JcQUAB0hjQHbJR7QJoYJl4fJA719WeqUrwcpJJnykAbErKSFoPrD72jdspvZVvKWmJ44TQoCiMDjBCFbqHaPnQYqZF2CfMB8ixMgHU2Fhn5YiV2IVSVmOg0QbQC708-bE9H4VHmu9s7aln73ek8sCNDCaHqoq1EINc","k":{"kty":"EC","crv":"P-256","x":"HgtbXgdwEbvG8PIAO_CdeFXOUjdUrzNKJb21kihpU5E","y":"R_iIYqlWSGjFoc_7N7PVBx2d5l_UObsxYeRGSx4c9z0"},"h":"7daf17a4fb4f7148a5443cbe146368636939d5096cf441018aac2b1aec4aef4a"};
+const QR="data:image/png;base64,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";
+/* ============================================= */
+const NAMES=["Spark","Flare","Ember","Blaze","Nova","Pulse","Orbit","Comet","Aurora","Zenith","Titan","Vortex","Quasar","Eclipse","Galaxy","Cosmos","Infinity","Supreme","Royal","Legend"];
+const DIA=[25000,60000,75000,90000,110000,130000,150000,170000,190000,210000,230000,250000,270000,290000,310000,330000,350000,370000,390000,410000];
+const HUES=[160,185,205,225,250,275,300,325,345,10,25,40,55,130,150,175,215,265,315,0];
+const PACKS=DIA.map((d,i)=>{const price=500*(i+1);return{price,dia:d,name:NAMES[i],hue:HUES[i],tier:price<=2000?"s":(price<=5000?"p":"e")}});
+const BYP={};PACKS.forEach(p=>BYP[p.price]=p);
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enc=new TextEncoder(),dec=new TextDecoder();
+function toast(m,bad){const t=$("toast");t.textContent=m;t.className="show"+(bad?" bad":"");clearTimeout(t._h);t._h=setTimeout(()=>t.className="",3200)}
+/* storage */
+const mem={},ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const rd=(k,d)=>{try{return JSON.parse(ls.get(k)||"")||d}catch(e){return d}};
+const users=()=>rd("rfx4_users",{}),saveU=u=>ls.set("rfx4_users",JSON.stringify(u));
+const G=()=>rd("rfx4_guest",[]),saveG=l=>ls.set("rfx4_guest",JSON.stringify(l));
+/* crypto helpers */
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const ub64=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");s=s.padEnd(Math.ceil(s.length/4)*4,"=");return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const subtle=(window.crypto&&crypto.subtle)||null;
+async function sha(t){return Array.from(new Uint8Array(await subtle.digest("SHA-256",enc.encode(t)))).map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function pbkBits(pw,salt,it){const k=await subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);return subtle.deriveBits({name:"PBKDF2",salt,iterations:it,hash:"SHA-256"},k,256)}
+async function aesKey(pw,email,saltB64,usage){const k=await subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);const s=new Uint8Array([...ub64(saltB64),...enc.encode(email.trim().toLowerCase())]);return subtle.deriveKey({name:"PBKDF2",salt:s,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,[usage])}
+async function unlockOwner(email,pw){try{const key=await aesKey(pw,email,OWNER.s,"decrypt");const pt=await subtle.decrypt({name:"AES-GCM",iv:ub64(OWNER.i)},key,ub64(OWNER.c));const jwk=JSON.parse(dec.decode(pt));const sk=await subtle.importKey("jwk",jwk,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);return{jwk,sk}}catch(e){return null}}
+const pubKey=()=>subtle.importKey("jwk",OWNER.k,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+/* card art */
+function art(p){const h=p.hue,N=p.name.toUpperCase();return`<div class="cardart" style="--hr:${h-215}deg;--sh:hsla(${h},100%,55%,.45)"><span class="cb1">ROHIT FX</span><span class="cb2">${N} CARD</span><span class="lab1">DIAMONDS</span><span class="dnum">${fmt(p.dia)}</span><span class="lab2">CARD</span><span class="val2">${N}</span><span class="lab3">VALUE</span><span class="val3">₹${fmt(p.price)}</span></div>`}
+/* state */
+let me=null,owner=null,filter="all",sel=null,pend=null,mode="login",shown=0,fails=0,lock=0,lastOrder=null;
+const U=()=>users()[me];
+function commit(fn){const all=users();fn(all[me]);saveU(all)}
+function countTo(t){const s=shown,t0=performance.now();(function f(n){const k=Math.min((n-t0)/900,1);shown=Math.round(s+(t-s)*k);$("cTop").textContent=fmt(shown);if(k<1)requestAnimationFrame(f)})(t0)}
+/* render */
+function render(){
+ $("heroCard").innerHTML=art(PACKS[9],true);
+ $("grid").innerHTML=PACKS.filter(p=>filter==="all"||p.tier===filter).map(p=>{const i=PACKS.indexOf(p),b=p.price===2000?'<div class="badge">POPULAR</div>':(p.price===10000?'<div class="badge">BEST VALUE</div>':"");return`<div class="pack">${b}${art(p)}<div class="pi"><span>Price</span><b>₹${fmt(p.price)}</b></div><button data-i="${i}">Buy now</button></div>`}).join("");
+ const u=me&&U();
+ $("guestBox").classList.toggle("hidden",!!(me||owner));$("userBox").classList.toggle("hidden",!(me||owner));
+ $("pill").classList.toggle("hidden",!me);$("gate").classList.toggle("hidden",!!me);$("ordSec").classList.toggle("hidden",!(me||G().length));$("apBox").classList.toggle("hidden",!me);
+ $("bAdmin").classList.toggle("hidden",!owner);
+ if(owner){$("av").textContent="★";$("mName").textContent="Owner";$("mMail").textContent="Admin access active"}
+ if(u){$("av").textContent=me[0].toUpperCase();$("mName").textContent=me.split("@")[0];$("mMail").textContent=me;
+  $("cNum").textContent=u.card||"•••• •••• •••• ••••";$("cName").textContent=me.split("@")[0].toUpperCase();$("cBal").textContent=fmt(u.credit);
+ }
+ {const list=u?u.orders:G(),L={pending:me?"Owner check kar raha hai":"Owner ko bheja gaya",approved:"Approved"};
+  $("orders").innerHTML=list.length?list.slice().reverse().map(o=>`<div class="o"><div class="or"><span>${esc(o.name)} Card<br><small>${esc(o.date)} • UTR ${esc(o.utr)}</small><br><span class="sb ${o.status}">${L[o.status]}</span></span><span><b>${o.status==="approved"?"+":""}${fmt(o.dia)}</b><br><small>₹${fmt(o.price)}</small></span></div>${o.status==="pending"?`<div class="oa"><button class="btn sm" data-copy="${esc(o.id)}">ORDER CODE COPY</button><a class="btn sm wa" target="_blank" rel="noopener" href="${esc(waLink(o))}">WHATSAPP</a></div>`:""}</div>`).join(""):'<p class="empty">Abhi koi order nahi hai.</p>'}
+}
+$("chips").onclick=e=>{const b=e.target.closest(".chip2");if(!b)return;filter=b.dataset.f;document.querySelectorAll(".chip2").forEach(x=>x.classList.toggle("on",x===b));render()};
+$("grid").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)openPay(+b.dataset.i)};
+$("av").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("hidden")};
+document.addEventListener("click",e=>{if(!e.target.closest(".hr"))$("menu").classList.add("hidden")});
+$("bOut").onclick=()=>{ls.set("rfx4_session","");me=null;owner=null;$("menu").classList.add("hidden");shown=0;render();toast("Logout ho gaye.")};
+/* auth modal */
+function setMode(m){mode=m;const su=m==="signup";$("seg").classList.toggle("su",su);$("tL").classList.toggle("on",!su);$("tS").classList.toggle("on",su);$("meter").classList.toggle("hidden",!su);$("aBtn").textContent=su?"ACCOUNT BANAO":"LOGIN KARO";
+ $("aSub").textContent=pend!==null?"Payment se pehle "+(su?"account banao.":"login karo."):(su?"Email aur password se naya account banao.":"Wapas aao! Email aur password se login karo.");$("iP").autocomplete=su?"new-password":"current-password";clr()}
+const clr=()=>{$("aMsg").textContent="";document.querySelectorAll("#aForm .fld").forEach(f=>f.classList.remove("bad"))};
+const bad=(id,m)=>{clr();$(id).classList.add("bad");$("aMsg").textContent=m};
+const openAuth=m=>{setMode(m);$("auth").classList.add("show");setTimeout(()=>$("iE").focus(),80)};
+const closeAuth=()=>{$("auth").classList.remove("show");pend=null};
+$("bLogin").onclick=()=>openAuth("login");$("bSignup").onclick=()=>openAuth("signup");$("bGate").onclick=()=>openAuth("signup");$("aX").onclick=closeAuth;
+$("auth").addEventListener("click",e=>{if(e.target===$("auth"))closeAuth()});$("tL").onclick=()=>setMode("login");$("tS").onclick=()=>setMode("signup");
+$("eye").onclick=()=>{const i=$("iP");i.type=i.type==="password"?"text":"password"};$("iE").oninput=clr;
+$("iP").addEventListener("input",()=>{clr();if(mode!=="signup")return;const p=$("iP").value;let s=0;if(p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p))s=2;else if(p.length)s=1;if(s===2&&p.length>=11&&/[^A-Za-z0-9]/.test(p))s=3;document.querySelectorAll("#meter i").forEach((el,i)=>el.className=i<s?"o"+s:"")});
+$("aForm").addEventListener("submit",async e=>{
+ e.preventDefault();const email=$("iE").value.trim().toLowerCase(),pw=$("iP").value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))return bad("fE","Sahi email likho.");
+ if(!pw)return bad("fP","Password likho.");
+ if(!subtle)return bad("fP","Ye site https par kholo (secure connection chahiye).");
+ if(mode==="signup"&&(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)))return bad("fP","Password kam se kam 8 characters, letter aur number dono.");
+ if(Date.now()<lock)return bad("fP","Bahut galat koshish. "+Math.ceil((lock-Date.now())/1000)+" second ruko.");
+ const btn=$("aBtn");btn.disabled=true;btn.textContent="WAIT...";
+ try{
+  const isOwner=(await sha(email))===OWNER.h;
+  if(mode==="signup"){
+   if(isOwner||users()[email])return bad("fE","Is email se account nahi ban sakta. Login karo.");
+   const salt=crypto.getRandomValues(new Uint8Array(16)),all=users();
+   all[email]={salt:b64u(salt),hash:b64u(await pbkBits(pw,salt,100000)),credit:0,card:"",orders:[]};saveU(all);
+   ls.set("rfx4_session",email);me=email;owner=null;closeAfter("Account ban gaya! Swagat hai.");
+  }else if(isOwner){
+   const o=await unlockOwner(email,pw);
+   if(!o){fails++;if(fails>=5){lock=Date.now()+30000;fails=0}return bad("fP","Email ya password galat hai.")}
+   fails=0;owner=o;me=null;ls.set("rfx4_session","");closeAfter("Welcome Owner!");openAdmin();
+  }else{
+   const u=users()[email];
+   if(!u||b64u(await pbkBits(pw,ub64(u.salt),100000))!==u.hash){fails++;if(fails>=5){lock=Date.now()+30000;fails=0}return bad("fP","Email ya password galat hai.")}
+   fails=0;ls.set("rfx4_session",email);me=email;owner=null;closeAfter("Welcome back!");
+  }
+ }finally{btn.disabled=false;btn.textContent=mode==="signup"?"ACCOUNT BANAO":"LOGIN KARO"}
+});
+function closeAfter(msg){const go=pend;pend=null;$("auth").classList.remove("show");$("iP").value="";shown=me?U().credit:0;$("cTop").textContent=fmt(shown);render();toast(msg);if(go!==null&&me)openPay(go)}
+/* payment + order code */
+const waLink=o=>"https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent("Rohit FX order\n"+orderCode(o));
+function orderCode(o){return"RFX1."+b64u(enc.encode(JSON.stringify({i:o.id,e:o.e||me||"guest",p:o.price,u:o.uid,t:o.utr,s:o.ts})))}
+function openPay(i){
+ if(owner)return toast("Owner account se khareed nahi hoti. Customer ki tarah dekhne ke liye owner logout karo.",true);
+ sel=PACKS[i];$("mCard").innerHTML=art(sel);$("mAmt").textContent="PAY ₹"+fmt(sel.price);$("mWho").textContent=me||"Guest (bina account)";
+ $("qrImg").src=QR;$("qrSave").href=QR;$("upiBtn").href="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(UPI_NAME)+"&am="+sel.price+".00&cu=INR&tn="+encodeURIComponent("RohitFX "+sel.name+" card");
+ $("fUid").value=(me&&U().uid)||"";$("fUtr").value="";$("optAcc").classList.toggle("hidden",!!me);$("payForm").classList.remove("hidden");$("payDone").classList.add("hidden");$("modal").classList.add("show")}
+$("bOpt").onclick=e=>{e.preventDefault();$("modal").classList.remove("show");openAuth("signup")};
+$("mX").onclick=()=>$("modal").classList.remove("show");$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+const rid=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=crypto.getRandomValues(new Uint8Array(8));return Array.from(a,x=>c[x%c.length]).join("")};
+$("mGo").onclick=()=>{
+ const uid=$("fUid").value.trim(),utr=$("fUtr").value.trim();
+ if(!/^\d{6,12}$/.test(uid))return toast("Free Fire UID 6 se 12 digit ka hona chahiye",true);
+ if(!/^\d{12}$/.test(utr))return toast("UTR 12 digit ka hona chahiye",true);
+ if(Object.values(users()).some(x=>x.orders.some(o=>o.utr===utr))||G().some(o=>o.utr===utr))return toast("Ye UTR pehle use ho chuka hai",true);
+ const o={id:rid(),e:me||"guest",name:sel.name,price:sel.price,dia:sel.dia,uid,utr,ts:Date.now(),date:new Date().toLocaleDateString("en-IN"),status:"pending"};
+ if(me)commit(u=>{u.uid=uid;u.orders.push(o)});else{const l=G();l.push(o);saveG(l)}
+ render();$("oCode").value=orderCode(o);$("oWa").href=waLink(o);
+ $("dsteps").innerHTML=me?"1. Ye Order Code copy karke owner ko WhatsApp par bhejo, saath me payment screenshot.<br>2. Owner payment check karke Approval Code bhejega.<br>3. Wo code \"Mere Orders\" me daalo, credit mil jayega.":"1. Ye Order Code copy karke owner ko WhatsApp par bhejo, saath me payment screenshot.<br>2. Owner payment check karke tumhare Free Fire UID par diamonds bhej dega.<br>Credit aur virtual card chahiye to upar Sign up karo (optional).";
+ $("payForm").classList.add("hidden");$("payDone").classList.remove("hidden");toast("Order ban gaya! Code owner ko bhejo.")};
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copy ho gaya.")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copy ho gaya.")}catch(x){toast("Copy nahi hua, code select karke copy karo.",true)}a.remove()}}
+$("oCopy").onclick=()=>copy($("oCode").value);
+$("orders").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const o=(me?U().orders:G()).find(x=>x.id===b.dataset.copy);if(o)copy(orderCode(o))});
+/* approval code (customer) */
+$("apBtn").onclick=async()=>{
+ const raw=$("apIn").value.replace(/\s+/g,"");if(!raw)return toast("Pehle Approval Code paste karo",true);
+ try{
+  const [pl,sig]=raw.split(".");if(!pl||!sig)throw"Code galat hai.";
+  const payload=dec.decode(ub64(pl)),ok=await subtle.verify({name:"ECDSA",hash:"SHA-256"},await pubKey(),ub64(sig),enc.encode(payload));
+  if(!ok)throw"Ye code asli nahi hai.";
+  const [v,id,email,price]=payload.split("|");if(v!=="A1")throw"Code ka version galat hai.";
+  if(email!==me)throw"Ye code kisi aur account ka hai.";
+  const o=U().orders.find(x=>x.id===id);if(!o)throw"Is account me ye order nahi mila (order isi phone par banana hota hai).";
+  if(o.status!=="pending")throw"Ye order pehle hi approve ho chuka hai.";if(String(o.price)!==price)throw"Amount match nahi hua.";
+  const before=U().credit;
+  commit(u=>{const x=u.orders.find(q=>q.id===id);x.status="approved";u.credit+=x.dia;if(!u.card)u.card="7777 "+Array.from({length:3},()=>1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000).join(" ")});
+  $("apIn").value="";render();countTo(U().credit);const p=$("pill");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");toast("+"+fmt(U().credit-before)+" credit add ho gaya!");window.scrollTo({top:0,behavior:"smooth"});
+ }catch(e){toast(typeof e==="string"?e:"Code padh nahi paya. Poora code paste karo.",true)}};
+/* owner admin panel */
+const olog=()=>rd("rfx4_olog",[]);
+function adStats(){const l=olog();$("kN").textContent=l.length;$("kR").textContent="₹"+fmt(l.reduce((a,x)=>a+x.p,0));$("kD").textContent=fmt(l.reduce((a,x)=>a+(BYP[x.p]?BYP[x.p].dia:0),0));
+ $("adLog").innerHTML=l.length?l.slice().reverse().slice(0,30).map(x=>`<div class="o"><div class="or"><span>${esc(x.e)}<br><small>${esc(x.d)} • ${esc(x.i)}</small></span><span><b>₹${fmt(x.p)}</b></span></div></div>`).join(""):'<p class="empty">Abhi koi approval nahi hua.</p>'}
+function openAdmin(){adStats();$("adDet").innerHTML="";$("adIn").value="";$("admin").classList.add("show")}
+$("bAdmin").onclick=()=>{$("menu").classList.add("hidden");openAdmin()};$("adX").onclick=()=>$("admin").classList.remove("show");
+$("adClear").onclick=()=>{$("adIn").value="";$("adDet").innerHTML=""};
+$("adOut").onclick=()=>{owner=null;$("admin").classList.remove("show");render();toast("Owner logout ho gaya.")};
+function readOrder(txt){const t=txt.replace(/\s+/g,"");const m=t.match(/RFX1\.[A-Za-z0-9_-]+/);if(!m)throw"Order Code nahi mila (RFX1. se shuru hona chahiye).";
+ let o;try{o=JSON.parse(dec.decode(ub64(m[0].slice(5))))}catch(e){throw"Order Code kharab hai."}
+ if(!/^[A-Z0-9]{8}$/.test(o.i)||!(o.e==="guest"||/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(o.e))||!BYP[o.p]||!/^\d{6,12}$/.test(o.u)||!/^\d{12}$/.test(o.t))throw"Order Code ki details galat hain.";return o}
+$("adCheck").onclick=()=>{
+ let o;try{o=readOrder($("adIn").value)}catch(e){$("adDet").innerHTML='<p class="er mt">'+esc(e)+"</p>";return}
+ const pk=BYP[o.p],done=olog().find(x=>x.i===o.i);
+ $("adDet").innerHTML=`<div class="det"><div><span>Customer</span><b>${esc(o.e)}</b></div><div><span>Card</span><b>${esc(pk.name)} • ${fmt(pk.dia)} 💎</b></div><div><span>Amount</span><b class="ok">₹${fmt(o.p)}</b></div><div><span>Free Fire UID</span><b>${esc(o.u)}</b></div><div><span>UTR</span><b>${esc(o.t)}</b></div><div><span>Order ID</span><b>${esc(o.i)}</b></div></div>
+ <p class="hint">PhonePe me check karo: <b>₹${fmt(o.p)}</b> aaye hain aur UTR <b>${esc(o.t)}</b> mil raha hai. Fir hi approve karo, aur UID par diamonds bhejo.</p>
+ <div class="oa"><button class="btn sm" id="adOk">${o.e==="guest"?"VERIFIED, LOG KARO":(done?"CODE DOBARA DIKHAO":"APPROVE KARO")}</button></div><div id="adRes"></div>`;
+ $("adOk").onclick=()=>approve(o,done)};
+async function approve(o,done){
+ if(o.e==="guest"){if(!done){const l=olog();l.push({i:o.i,e:"guest",p:o.p,d:new Date().toLocaleDateString("en-IN")});ls.set("rfx4_olog",JSON.stringify(l));adStats()}$("adRes").innerHTML='<p class="hint ok">Verified ✓ Ab Free Fire UID '+esc(o.u)+' par diamonds bhejo aur customer ko WhatsApp par "done" bata do.</p>';return}
+ const payload=["A1",o.i,o.e,o.p].join("|");
+ const sig=await subtle.sign({name:"ECDSA",hash:"SHA-256"},owner.sk,enc.encode(payload)),code=b64u(enc.encode(payload))+"."+b64u(sig);
+ if(!done){const l=olog();l.push({i:o.i,e:o.e,p:o.p,d:new Date().toLocaleDateString("en-IN")});ls.set("rfx4_olog",JSON.stringify(l));adStats()}
+ $("adRes").innerHTML=`<div class="h4">APPROVAL CODE</div><p class="hint">Ye code customer ko WhatsApp par bhejo.</p><textarea id="apOut" rows="3" readonly>${code}</textarea><div class="oa"><button class="btn sm" id="apCopy">COPY KARO</button><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Rohit FX Approval Code:\n"+code)}">WHATSAPP</a></div>`;
+ $("apCopy").onclick=()=>copy(code)}
+$("nGo").onclick=async()=>{
+ const e=$("nE").value.trim().toLowerCase(),p=$("nP").value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e))return toast("Sahi email likho",true);if(p.length<10)return toast("Password kam se kam 10 characters ka rakho",true);
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await aesKey(p,e,b64u(salt),"encrypt");
+ const ct=await subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(owner.jwk)));
+ $("nOut").value="const OWNER="+JSON.stringify({s:b64u(salt),i:b64u(iv),c:b64u(ct),k:OWNER.k,h:await sha(e)})+";";$("nOut").classList.remove("hidden");$("nOut").select();toast("Naya lock taiyar hai. Code me OWNER wali line badlo.")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")["modal","auth","admin"].forEach(i=>$(i).classList.remove("show"))});
+/* boot */
+for(let k=0;k<16;k++){const s=document.createElement("i");s.className="sp";s.style.cssText="--x:"+Math.floor(Math.random()*96)+"%;--s:"+(4+Math.floor(Math.random()*6))+"px;--d:"+(3+Math.random()*3).toFixed(1)+"s;--w:"+(Math.random()*4).toFixed(1)+"s";$("sparks").appendChild(s)}
+render();
+{const s=ls.get("rfx4_session");if(s&&users()[s]){me=s;shown=U().credit;$("cTop").textContent=fmt(shown);render()}}
+const msgs=["STARTING ENGINE","LOADING CARDS","SECURING PAYMENT","READY TO PLAY"];let pr=0;
+const iv=setInterval(()=>{pr=Math.min(100,pr+Math.random()*14+6);$("bar").style.width=pr+"%";$("lp").textContent=Math.floor(pr)+"%";$("lt").textContent=msgs[Math.min(3,Math.floor(pr/26))];if(pr>=100){clearInterval(iv);setTimeout(()=>$("loader").classList.add("hide"),450)}},300);
+</script>
+</body>
+</html>
