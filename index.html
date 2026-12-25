@@ -208,6 +208,7 @@ section.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform
 .skc{aspect-ratio:1.588;margin-bottom:12px}.skl{height:18px;width:60%;margin-bottom:12px}.skb{height:42px}@keyframes skm{to{background-position:-200% 0}}
 #liveBar{position:sticky;top:-1px;z-index:6;background:#0b1222;border:1px solid var(--g);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}#liveBar.dirty{border-color:#ffd166}#liveBar small{flex-basis:100%;color:var(--m);font-size:12px}#liveSt{font-weight:700;font-size:14px}
 .cardart.nt>span,.ctx0 .cardart>span{display:none}.dbl{text-align:center;font:700 15px Rajdhani,sans-serif;color:#ffd166;margin:6px 0 2px}.dbl b{font-size:19px;color:#fff}.lft{display:block;color:#ffd166;text-align:center;margin:-2px 0 6px;font-size:13px}.uidin{width:100%;padding:12px;border-radius:10px;border:1px solid var(--l);background:#070c18;color:var(--t);font:600 16px Rajdhani,sans-serif;margin-top:6px}
+figcaption.cap{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px 6px 4px;text-align:center}.cpl{display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(0,200,255,.18),rgba(0,255,160,.18));border:1px solid rgba(0,229,255,.45);font:700 12px Rajdhani,sans-serif;color:#dff}.cpl.st{color:#ffd166;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.12)}.cpt{display:block;width:100%;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font:600 12.5px Rajdhani,sans-serif;color:#cde}
 </style>
 </head>
 <body>
@@ -447,7 +448,7 @@ $("mGo").onclick=()=>{
  if(me)commit(u=>{u.uid=uid;u.orders.push(o)});else{const l=G();l.push(o);saveG(l)}
  render();$("oCode").value=orderCode(o);Q(o);
  $("dsteps").innerHTML="✅ Tumhara order owner ko chala gaya.<br>Owner payment check karke approve karega, to card ki photo apne aap yahin (Mere Orders me) aa jayegi, phir apna UID daalo.";
- $("payForm").classList.add("hidden");$("payDone").classList.remove("hidden");toast("Order owner ko chala gaya!");sPing()};
+ $("mCard").innerHTML='<div class="dbl" style="padding:26px 8px;border:1px dashed var(--l);border-radius:12px">⏳ Tumhara card owner approve karte hi yahin aur "Mere Orders" me dikhega</div>';$("payForm").classList.add("hidden");$("payDone").classList.remove("hidden");toast("Order owner ko chala gaya!");sPing()};
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copy ho gaya.")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copy ho gaya.")}catch(x){toast("Copy nahi hua, code select karke copy karo.",true)}a.remove()}}
 $("oCopy").onclick=()=>copy($("oCode").value);
 $("orders").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const o=(me?U().orders:G()).find(x=>x.id===b.dataset.copy);if(o)copy(orderCode(o))});
@@ -485,7 +486,7 @@ async function approve(o,done){
  const sig=await subtle.sign({name:"ECDSA",hash:"SHA-256"},owner.sk,enc.encode(payload)),code=b64u(enc.encode(payload))+"."+b64u(sig)+(ph?"."+b64u(ph):"");
  if(!done){const l=olog();l.push({i:o.i,e:o.e,p:o.p,g:o.d,d:new Date().toLocaleDateString("en-IN")});ls.set("rfx4_olog",JSON.stringify(l));adStats()}
  const link=location.origin+location.pathname+"#a="+code;{const a=rd("rfx10_a",{});a[o.i]=code;ls.set("rfx10_a",JSON.stringify(a));qShow()}
- $("adRes").innerHTML=`<div class="h4">APPROVAL CODE</div><p class="hint">Approve ho gaya. Customer ke phone/browser me card apne aap aa jayega.</p><textarea id="apOut" rows="3" readonly>${code}</textarea><div class="oa"><button class="btn sm" id="apCopy">CODE COPY</button><button class="btn sm gh" id="apLink">LINK COPY</button><button class="btn sm wa" id="apShare">SHARE</button></div>`;
+ $("adRes").innerHTML=`<div class="h4">APPROVAL CODE</div><p class="hint">Approve ho gaya. ✅ Photo: ${ph?"CODE ME HAI":"NAHI JUDI"}. Customer isi phone par ho to card apne aap aayega. Dusre phone par ho to neeche ka code customer ko bhejo, wo Mere Orders me paste karega.</p><textarea id="apOut" rows="3" readonly>${code}</textarea><div class="oa"><button class="btn sm" id="apCopy">CODE COPY</button><button class="btn sm gh" id="apLink">LINK COPY</button><button class="btn sm wa" id="apShare">SHARE</button></div>`;
  $("apCopy").onclick=()=>copy(code);$("apLink").onclick=()=>copy(link);
  $("apShare").onclick=()=>{if(navigator.share)navigator.share({text:"Rohit FX Approval Code:\n"+code}).catch(()=>{});else copy(code)}}
 function tab(k){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tb===k));document.querySelectorAll(".tb").forEach(d=>d.classList.toggle("hidden",d.id!=="tb_"+k));if(k==="c")cardsEd();if(k==="k")fbEd();if(k==="b")bkEd();if(k==="t")textsEd();if(k==="s"||k==="f"){sFill();if(k==="f")offEd()}}
@@ -521,16 +522,18 @@ $("qRes").onclick=()=>{delete CFG.s.qr;edited();$("qPrev").src=QR};
 const tkey=async()=>subtle.importKey("raw",await subtle.digest("SHA-256",enc.encode(owner.jwk.d)),"AES-GCM",false,["encrypt","decrypt"]);
 async function encTok(t){const iv=crypto.getRandomValues(new Uint8Array(12));return b64u(iv)+"."+b64u(await subtle.encrypt({name:"AES-GCM",iv},await tkey(),enc.encode(t)))}
 async function decTok(s){const[a,b]=s.split(".");return dec.decode(await subtle.decrypt({name:"AES-GCM",iv:ub64(a)},await tkey(),ub64(b)))}
-$("bPub").onclick=async()=>{const m=$("pubMsg");try{
+let pubBusy=false,pubAgain=false;
+$("bPub").onclick=async()=>{if(pubBusy){pubAgain=true;return}pubBusy=true;try{await pubGo()}finally{pubBusy=false;if(pubAgain){pubAgain=false;setTimeout(()=>$("bPub").click(),300)}}};
+async function pubGo(){const m=$("pubMsg");try{
  const u=$("ghU").value.trim(),r=$("ghR").value.trim(),b=$("ghB").value.trim()||"main";let t=$("ghT").value.trim();const st=rd("rfx5_gh",{});
  if(t)st.t=await encTok(t);else if(st.t)t=await decTok(st.t);if(!u||!r||!t)throw"GitHub username, repo aur token bharo.";
  ls.set("rfx5_gh",JSON.stringify({u,r,b,t:st.t}));$("ghT").value="";m.textContent="Publish ho raha hai...";
  const api=`https://api.github.com/repos/${u}/${r}/contents/config.json`,H={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"};
- const cur=await fetch(api+"?ref="+encodeURIComponent(b),{headers:H});let sha;if(cur.ok)sha=(await cur.json()).sha;else if(cur.status!==404)throw"GitHub error "+cur.status+" (token ya repo naam check karo)";
+ let res;for(let k=0;k<4;k++){const cur=await fetch(api+"?ref="+encodeURIComponent(b)+"&t="+Date.now(),{headers:H,cache:"no-store"});let sha;if(cur.ok)sha=(await cur.json()).sha;else if(cur.status!==404)throw"GitHub error "+cur.status+" (token ya repo naam check karo)";
  const body={message:"Rohit FX update",content:btoa(unescape(encodeURIComponent(JSON.stringify(CFG)))),branch:b};if(sha)body.sha=sha;
- const res=await fetch(api,{method:"PUT",headers:H,body:JSON.stringify(body)});if(!res.ok){let gm="";try{gm=(await res.json()).message||""}catch(x){}throw"Publish fail "+res.status+" | GitHub kehta hai: "+gm+" | repo: "+u+"/"+r+" branch: "+b}
+ res=await fetch(api,{method:"PUT",headers:H,body:JSON.stringify(body)});if(res.status!==409&&res.status!==422)break;await new Promise(r=>setTimeout(r,1200))}if(!res.ok){let gm="";try{gm=(await res.json()).message||""}catch(x){}throw"Publish fail "+res.status+" | GitHub kehta hai: "+gm+" | repo: "+u+"/"+r+" branch: "+b}
  REMOTE=mk(JSON.parse(JSON.stringify(CFG)));ls.set("rfx5_draft","");m.textContent="Publish ho gaya! 1-10 minute me sabko dikhega."}
- catch(e){m.textContent=typeof e==="string"?e:"Network error. Internet check karo."}};
+ catch(e){m.textContent=typeof e==="string"?e:"Network error. Internet check karo."}}
 $("bJson").onclick=()=>{$("jOut").value=JSON.stringify(CFG);$("jOut").classList.remove("hidden");$("jOut").select();copy($("jOut").value)};
 $("bReset").onclick=()=>{if(!confirm("Draft hata kar publish wali site par wapas?"))return;ls.set("rfx5_draft","");setCfg(clone(REMOTE));tab("s")};
 $("nGo").onclick=async()=>{
@@ -688,7 +691,7 @@ document.body.insertAdjacentHTML("beforeend",'<div id="lb" class="modal"><img id
 $("lb").onclick=()=>$("lb").classList.remove("show");
 $("fbRow").onclick=e=>{const i=e.target.closest("img");if(i){$("lbi").src=i.src;$("lb").classList.add("show")}};
 function fbCard(x){const n=x.stars==null?5:+x.stars,st=n?'<span class="stars">'+"★".repeat(n)+"☆".repeat(5-n)+"</span><br>":"";const m=x.k==="vid"?vidHtml(x.src):'<img src="'+esc(x.src)+'" alt="Feedback" loading="lazy">';
- return'<figure class="'+(x.k==="vid"?"fv":"")+'">'+m+"<figcaption>"+(x.name?"<b>"+esc(x.name)+"</b> ":"")+st+esc(x.cap||"")+"</figcaption></figure>"}
+ return'<figure class="'+(x.k==="vid"?"fv":"")+'">'+m+"<figcaption class=\"cap\">"+(n?'<span class="cpl st">'+"★".repeat(n)+"</span>":"")+(x.name?'<span class="cpl">👤 '+esc(x.name)+"</span>":"")+(x.cap?'<span class="cpt">'+esc(x.cap)+"</span>":"")+"</figcaption></figure>"}
 function renderFb(){const l=CFG.fb||[];$("fbSec").classList.remove("hidden");$("fbRow").innerHTML=l.length?l.map(fbCard).join(""):'<p class="empty">'+(owner?"Abhi koi feedback nahi. Owner Panel - Feedback tab se photos / videos jodo.":"Pehla feedback aapka ho sakta hai! ⭐")+'</p>';const rs=l.filter(x=>(x.stars==null?5:+x.stars)>0);$("fbSum").innerHTML=rs.length?"⭐ <b>"+(rs.reduce((a,x)=>a+(x.stars==null?5:+x.stars),0)/rs.length).toFixed(1)+"</b> / 5 &nbsp;•&nbsp; "+l.length+" feedback":""}
 function fbEd(){$("fbEd").innerHTML=CFG.fb.length?CFG.fb.map((x,i)=>`<div class="er5" data-bi="${i}"><div style="display:flex;gap:10px;align-items:center">${x.k==="vid"?'<div style="width:70px;height:70px;border-radius:8px;background:#0a1a2c;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">🎬</div>':`<img src="${esc(x.src)}" width="70" height="70" style="object-fit:cover;border-radius:8px;flex:none" alt="">`}<div style="flex:1;min-width:0"><input type="text" data-k="name" maxlength="30" placeholder="Customer ka naam" value="${esc(x.name||"")}"><input type="text" data-k="cap" maxlength="140" placeholder="Feedback / caption" value="${esc(x.cap||"")}"></div></div><div class="r2"><label>Stars<select data-k="stars">${[5,4,3,2,1,0].map(n=>`<option value="${n}"${(x.stars==null?5:x.stars)===n?" selected":""}>${n?"★".repeat(n):"Stars nahi"}</option>`).join("")}</select></label>${x.k==="vid"?`<label>Video link<input type="text" data-k="src" value="${esc(x.src)}"></label>`:"<span></span>"}</div><div class="oa"><button class="btn sm gh" data-up="${i}">↑</button><button class="btn sm gh" data-dn="${i}">↓</button><button class="btn sm red" data-bd="${i}">DELETE</button></div></div>`).join(""):'<p class="empty">Abhi koi feedback nahi.</p>'}
 $("fbEd").addEventListener("input",e=>{const r=e.target.closest("[data-bi]"),k=e.target.dataset.k;if(r&&k){CFG.fb[+r.dataset.bi][k]=k==="stars"?+e.target.value:e.target.value;edited()}});
@@ -841,11 +844,12 @@ function saveStk(o){try{localStorage.setItem("rfx9_stock",JSON.stringify(o));ret
 const stkList=p=>(p.sid&&stkAll()[p.sid])||[],stkLeft=p=>stkList(p).filter(x=>!x.used).length,stkTotal=p=>stkList(p).length;
 function syncLeft(p){const t=stkTotal(p);if(t){p.stk=true;p.left=stkLeft(p)}else{delete p.stk;delete p.left}}
 const dataUrlBytes=d=>Uint8Array.from(atob(d.split(",")[1]),c=>c.charCodeAt(0));
-function stockPick(o){const pk=CFG.packs.find(x=>x.name===o.n);if(!pk||!pk.sid)return null;const all=stkAll(),L=all[pk.sid]||[],as=rd("rfx9_assign",{});
+const pkOf=o=>CFG.packs.find(x=>x.name===o.n&&x.sid)||CFG.packs.find(x=>x.name===o.n)||CFG.packs.find(x=>x.dia===o.d&&x.sid);
+function stockPick(o){const pk=pkOf(o);if(!pk||!pk.sid)return null;const all=stkAll(),L=all[pk.sid]||[],as=rd("rfx9_assign",{});
  let it=as[o.i]&&L.find(x=>x.id===as[o.i]);
  if(!it){it=L.find(x=>!x.used);if(!it)return null;it.used=true;as[o.i]=it.id;ls.set("rfx9_assign",JSON.stringify(as));if(!saveStk(all))return null;pk.left=L.filter(x=>!x.used).length;edited()}
  return it}
-function stockOpt(o){const pk=CFG.packs.find(x=>x.name===o.n);if(!pk||!pk.sid)return"";const as=rd("rfx9_assign",{}),n=stkLeft(pk);if(!n&&!as[o.i])return"";return'<label class="ck"><input type="checkbox" id="apStk" checked> 📦 Stock ki agli photo bhejo ('+n+" bachi)</label>"}
+function stockOpt(o){const pk=pkOf(o),as=rd("rfx9_assign",{}),n=pk?stkLeft(pk):0;if(!pk||!pk.sid||(!n&&!as[o.i]))return'<p class="er">⚠ Is card ("'+esc(o.n)+'") ka stock is browser me nahi hai, isliye customer ko stock photo nahi jayegi (generated/card wali photo dikhegi). Cards tab me is card ke "Stock photos" jodo, ya neeche apni photo chuno. Stock usi browser/link me jodo jahan se approve kar rahe ho.</p>';return'<label class="ck"><input type="checkbox" id="apStk" checked> 📦 Stock ki agli photo bhejo ('+n+" bachi)</label>"}
 function artStk(p,i){const t=stkTotal(p);return`<label class="tl">🖼 Is card ki alag photo (khali = sabhi cards wali photo)<input type="file" accept="image/*" data-art="${i}"></label>${p.art?`<div class="oa"><img src="${esc(p.art)}" width="110" style="border-radius:8px" alt=""><button class="btn sm gh" data-artx="${i}">PHOTO HATAO</button></div>`:""}<label class="tl">📦 Stock photos (private, sirf tumhare phone me; har buyer ko ek-ek jaati hai)<input type="file" accept="image/*" multiple data-stk="${i}"></label><p class="hint">Stock: <b>${stkLeft(p)}</b> bachi / ${t} ${t?`<button class="btn sm gh" data-stkx="${i}">SAB HATAO</button>`:""}</p>`}
 $("cEd").addEventListener("change",async e=>{const t=e.target,f=t.files&&t.files[0];if(!f)return;
  if(t.dataset.art!=null){try{CFG.packs[+t.dataset.art].art=await fileDataUrl(f,800,90000);cardsEd();edited();toast("Card ki photo lag gayi")}catch(x){toast("Photo nahi padh paye",true)}return}
