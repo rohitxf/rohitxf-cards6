@@ -158,10 +158,58 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 .ptr{position:absolute;left:50%;top:-12px;transform:translateX(-50%);border:11px solid transparent;border-top:20px solid var(--r);z-index:2}
 #lpop{position:fixed;left:12px;bottom:20px;background:#0b1222;border:1px solid var(--g);color:var(--t);padding:10px 14px;border-radius:12px;font-size:14px;z-index:160;transform:translateX(-130%);transition:.5s;max-width:78%}#lpop.show{transform:none}#lpop small{display:block;color:var(--m);font-size:11px}
 .trk{display:flex;gap:4px;margin:10px 0 2px}.trk i{flex:1;font-style:normal;font-size:11px;color:var(--m);text-align:center}.trk i b{display:block;height:5px;border-radius:5px;background:var(--l);margin-bottom:4px}.trk i.d b{background:var(--g)}.trk i.a b{background:linear-gradient(90deg,var(--g),var(--l));animation:trp 1.1s infinite alternate}.trk i.d,.trk i.a{color:var(--t)}@keyframes trp{to{opacity:.35}}
+.tabs{grid-template-columns:repeat(3,1fr)}
+.lring{position:absolute;top:36%;left:50%;width:350px;height:350px;margin:-175px 0 0 -175px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,#00ffa3cc 92%,transparent 100%);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67% 69%,transparent 70%);mask:radial-gradient(circle,transparent 66%,#000 67% 69%,transparent 70%);animation:lrs 2.6s linear infinite}
+@keyframes lrs{to{transform:rotate(360deg)}}
+.dm{position:absolute;bottom:-30px;left:var(--x);font-size:var(--s);animation:dmf var(--d) linear infinite;opacity:.75;z-index:1}
+@keyframes dmf{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.ltag{background:linear-gradient(90deg,var(--m) 30%,#fff,var(--m) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shm 2.4s linear infinite}
+@keyframes shm{to{background-position:-200% 0}}
+#lsnd{position:relative;z-index:3}
+#snd{position:fixed;left:14px;bottom:84px;width:44px;height:44px;border-radius:50%;border:1px solid var(--l);background:#0b1222cc;color:#fff;font-size:20px;z-index:150;cursor:pointer;backdrop-filter:blur(6px)}
+.cf{position:fixed;top:-14px;width:8px;height:13px;z-index:500;border-radius:2px;animation:cff 2.4s ease-in forwards;pointer-events:none}
+@keyframes cff{to{transform:translateY(108vh) rotate(720deg);opacity:.5}}
+.fbs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.fbs figure{flex:none;width:212px;scroll-snap-align:start;background:#0b1222;border:1px solid var(--l);border-radius:14px;overflow:hidden;transition:transform .25s}
+.fbs figure:hover{transform:translateY(-3px)}
+.fbs img{width:100%;height:290px;object-fit:cover;display:block;cursor:zoom-in}
+.fbs figcaption{padding:8px 10px;font-size:13px;color:var(--m)}
+#lb{background:#000d;display:none;align-items:center;justify-content:center;z-index:350}#lb.show{display:flex}#lb img{max-width:94vw;max-height:88vh;border-radius:12px}
+.pack{transition:transform .25s,box-shadow .25s}.pack:hover{transform:translateY(-4px);box-shadow:0 12px 32px #00b4ff33}
+.btn{position:relative;overflow:hidden}.btn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(90deg,transparent,#ffffff40,transparent);transform:skewX(-20deg);animation:shn 4s infinite;pointer-events:none}
+@keyframes shn{55%,100%{left:140%}}
+.sh h3:after{content:"";display:block;width:46px;height:3px;margin-top:7px;border-radius:3px;background:linear-gradient(90deg,var(--g),var(--b))}
+section.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}section.rv.in{opacity:1;transform:none}
+.hero{position:relative}.hero:before{content:"";position:absolute;inset:-30px -20px auto;height:340px;background:radial-gradient(ellipse at 75% 25%,#00b4ff33,transparent 60%),radial-gradient(ellipse at 15% 45%,#00ffa322,transparent 55%);z-index:-1;pointer-events:none}
+.pack .cardart,#heroCard .cardart{transition:transform .18s ease-out;will-change:transform;touch-action:pan-y}
+.calc{background:#0b1222;border:1px solid var(--l);border-radius:14px;padding:14px}.calc input{width:100%;background:#070c18;border:1px solid var(--l);border-radius:10px;padding:12px;color:var(--t);font:600 16px Rajdhani,sans-serif;margin-top:4px}
+.cdr{margin-top:12px;line-height:1.6}.cdc{background:#0a1a2c;border-left:3px solid var(--g);border-radius:10px;padding:12px}
+.stats b{font-variant-numeric:tabular-nums}
+.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{font-size:12px}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}#fx.off{display:none}
+#au1,#au2{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.26;animation:aud 22s ease-in-out infinite alternate}
+#au1{left:-22vmax;top:-12vmax;background:radial-gradient(circle,var(--b),transparent 65%)}
+#au2{right:-28vmax;top:30vh;background:radial-gradient(circle,var(--p),transparent 65%);animation-delay:-9s;animation-duration:28s}
+@keyframes aud{to{transform:translate(12vmax,10vmax) scale(1.2)}}
+#bgc{position:absolute;inset:0;width:100%;height:100%}
+#cg{position:absolute;left:0;top:0;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g) 20%,transparent),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+#fx .dm{opacity:.16}
+#thm{position:fixed;left:14px;bottom:138px;width:44px;height:44px;border-radius:50%;border:1px solid var(--l);background:#0b1222cc;font-size:20px;z-index:150;cursor:pointer;backdrop-filter:blur(6px)}
+#bn{transition:opacity .25s}
+.xh{display:none!important}
+.blk .blkp{color:var(--m);line-height:1.6}.blki{width:100%;border-radius:14px;display:block}
+.vwrap{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid{width:100%;display:block;max-height:440px;background:#000;border-radius:12px}
+.fbs figure.fv{width:300px}.fbs figure .vwrap,.fbs figure .vid{border-radius:0}
+.fbsum{color:var(--t);margin:-6px 0 10px;font-size:15px}.stars{color:#ffd35a;letter-spacing:2px}.fbs figcaption b{color:var(--t)}
+.calc select{width:100%;background:#070c18;border:1px solid var(--l);border-radius:10px;padding:12px;color:var(--t);font:600 16px Rajdhani,sans-serif;margin-top:4px;color-scheme:dark}
+.cmr{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;padding:7px 0;border-bottom:1px solid var(--l)}.cmr b{text-align:right}.cmh b{color:var(--g)}.cmr span{color:var(--m)}
+.pack.sk{pointer-events:none}.skc,.skl,.skb{border-radius:10px;background:linear-gradient(90deg,#0f1a2e 25%,#17253f 50%,#0f1a2e 75%);background-size:200% 100%;animation:skm 1.2s linear infinite}
+.skc{aspect-ratio:1.588;margin-bottom:12px}.skl{height:18px;width:60%;margin-bottom:12px}.skb{height:42px}@keyframes skm{to{background-position:-200% 0}}
 </style>
 </head>
 <body>
-<div id="loader" role="status"><div class="lpulse"></div><div class="lpulse b"></div><div id="sparks"></div><div class="lcard"><div class="cardart"><span class="cb1">ROHIT FX</span><span class="cb2">DIAMOND CARD</span><span class="lab1">DIAMONDS</span><span class="dnum">4,10,000</span><span class="lab2">CARD</span><span class="val2">LEGEND</span><span class="lab3">VALUE</span><span class="val3">₹10,000</span></div></div><h1>ROHIT <span class="glow">FX</span></h1><div class="ltag">FREE FIRE DIAMOND CARDS</div><div class="lbar"><i id="bar"></i></div><div class="lrow"><span id="lt">STARTING ENGINE</span><b id="lp">0%</b></div></div>
+<div id="loader" role="status"><div class="lpulse"></div><div class="lpulse b"></div><div class="lring"></div><div id="sparks"></div><div class="lcard"><div class="cardart"><span class="cb1">ROHIT FX</span><span class="cb2">DIAMOND CARD</span><span class="lab1">DIAMONDS</span><span class="dnum">4,10,000</span><span class="lab2">CARD</span><span class="val2">LEGEND</span><span class="lab3">VALUE</span><span class="val3">₹10,000</span></div></div><h1>ROHIT <span class="glow">FX</span></h1><div class="ltag">FREE FIRE DIAMOND CARDS</div><button id="lsnd" class="btn sm" type="button">🔊 AWAAZ CHALU KARO</button><div class="lbar"><i id="bar"></i></div><div class="lrow"><span id="lt">STARTING ENGINE</span><b id="lp">0%</b></div></div>
 
 <header>
   <div class="brand">ROHIT <span class="glow">FX</span></div>
@@ -173,12 +221,18 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 </header>
 
 <section class="hero"><div><h2>Free Fire ke <span class="glow">Diamond Cards</span>, ek tap me</h2><p>Apna card chuno, UPI se pay karo aur order bhejo. Bina account ke bhi kharid sakte ho. Account banaoge to credit aur virtual card bhi milega.</p><div class="cta"><a href="#packs" class="btn">CARDS DEKHO</a><a href="#how" class="btn gh">KAISE KAAM KARTA HAI</a></div></div><div class="hc"><div class="float" id="heroCard"></div></div></section>
+<div id="blk_top"></div>
 <section><div class="stats"><div><b>₹500+</b><small>Se shuru</small></div><div><b>20</b><small>Card options</small></div><div><b>UPI</b><small>Safe payment</small></div><div><b>24x7</b><small>Support</small></div></div></section>
 
+<section id="calcSec"><div class="sh"><h3>KITNE DIAMOND CHAHIYE?</h3><p>Apni zaroorat likho, hum best card bata denge.</p></div><div class="calc"><div class="r2"><label class="tl">Mujhe diamonds chahiye<input id="cdD" type="number" inputmode="numeric" placeholder="jaise 100000"></label><label class="tl">Mera budget (₹)<input id="cdB" type="number" inputmode="numeric" placeholder="jaise 2000"></label></div><div id="cdR" class="cdr"></div></div></section>
+<section id="cmpSec"><div class="sh"><h3>CARD COMPARE</h3><p>Do cards aamne-saamne dekho.</p></div><div class="calc"><div class="r2"><label class="tl">Card 1<select id="cmA"></select></label><label class="tl">Card 2<select id="cmB"></select></label></div><div id="cmR" class="cdr"></div></div></section>
 <section id="spinSec"><div class="sh"><h3>LUCKY SPIN</h3><p>Roz ek baar ghumao, coupon jeeto!</p></div><div class="wheel"><div class="ptr"></div><div class="wd" id="wd"></div></div><div style="text-align:center"><button class="btn" id="spBtn">GHUMAO!</button><p class="hint" id="spRes" style="margin-top:10px"></p></div></section>
 <section id="packs"><div class="sh"><h3>APNA CARD CHUNO</h3><p>Jitna bada card, utne zyada diamonds.</p></div>
 <div class="chips" id="chips"><button class="chip2 on" data-f="all">Sabhi</button><button class="chip2" data-f="s">Starter</button><button class="chip2" data-f="p">Pro</button><button class="chip2" data-f="e">Elite</button></div><div class="grid" id="grid"></div></section>
 
+<div id="blk_mid"></div>
+<section id="refSec" class="hidden"><div class="sh"><h3>DOST KO BHEJO</h3><p id="refP"></p></div><div class="oa" style="justify-content:flex-start"><button class="btn" id="refBtn" type="button">SHARE KARO</button><button class="btn gh" id="refCopy" type="button">MESSAGE COPY</button></div></section>
+<section id="fbSec" class="hidden"><div class="sh"><h3>CUSTOMER FEEDBACK</h3><p>Hamare customers kya kehte hain</p></div><div class="fbsum" id="fbSum"></div><div class="fbs" id="fbRow"></div></section>
 <section id="how"><div class="sh"><h3>KAISE KAAM KARTA HAI</h3></div><div class="steps">
 <div class="st"><em>1</em><div><h4>CARD CHUNO + PAY</h4><p>Card chuno aur QR ya UPI app se pay karo. Account banana optional hai.</p></div></div>
 <div class="st"><em>2</em><div><h4>ORDER CODE BHEJO</h4><p>UTR bharo, Order Code owner ko WhatsApp par bhejo aur saath me payment screenshot.</p></div></div>
@@ -197,6 +251,7 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 <details><summary>UTR number kahan milta hai?</summary><p>PhonePe me payment ke baad Transaction Details kholo. Wahan 12 digit ka UTR likha hota hai.</p></details>
 <details><summary>QR scan nahi ho raha?</summary><p>Ek hi phone me QR scan nahi hota. "UPI app se pay karo" dabao, ya QR save karke PhonePe me Scan from gallery use karo.</p></details>
 <details><summary>Mera account kahan save hota hai?</summary><p>Account aur credit isi phone ke browser me save hote hain. Browser data clear karne ya doosre phone par jaane se ye nahi milenge.</p></details></section>
+<div id="blk_bot"></div>
 <footer><b>ROHIT FX</b>Free Fire Garena ka trademark hai. Ye site Garena se juda nahi hai.<br>© Rohit FX</footer>
 
 <!-- login / sign up -->
@@ -226,7 +281,7 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 <!-- owner admin panel -->
 <div id="admin" class="modal" role="dialog" aria-modal="true"><div class="box wide"><button class="x" id="adX" aria-label="Band karo">✕</button>
 <h3 class="glow" style="font-size:16px;letter-spacing:3px">OWNER PANEL</h3>
-<div class="tabs" id="tabs"><button class="on" data-tb="o">Orders</button><button data-tb="c">Cards</button><button data-tb="t">Texts</button><button data-tb="f">Offers</button><button data-tb="s">Settings</button></div>
+<div class="tabs" id="tabs"><button class="on" data-tb="o">Orders</button><button data-tb="c">Cards</button><button data-tb="t">Texts</button><button data-tb="k">Feedback</button><button data-tb="f">Offers</button><button data-tb="b">Builder</button><button data-tb="s">Settings</button></div>
 <div class="tb" id="tb_o">
 <div class="kp"><div><b id="kN">0</b><small>Approved</small></div><div><b id="kR">₹0</b><small>Kamai</small></div><div><b id="kD">0</b><small>Diamonds</small></div></div>
 <div class="h4">ORDER CODE CHECK KARO</div><textarea id="adIn" rows="3" placeholder="Customer ka Order Code (RFX1....) yahan paste karo"></textarea>
@@ -235,10 +290,17 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 <div class="h4">APPROVALS</div><div id="adLog"></div></div>
 <div class="tb hidden ed" id="tb_c"><p class="hint">Kisi bhi card ka naam, diamonds, price badlo. Turant dikhta hai. Sabko dikhane ke liye Settings me PUBLISH dabao.</p><div id="cEd"></div><button class="btn sm" id="cAdd">+ NAYA CARD</button></div>
 <div class="tb hidden ed" id="tb_t"><p class="hint">Site ka koi bhi text badlo.</p><div id="tEd"></div></div>
+<div class="tb hidden ed" id="tb_k"><p class="hint">Customers ke feedback ki photos aur videos yahan jodo. Heading "Texts" tab me badlo. Badlaav sabko dikhane ke liye Settings me PUBLISH dabao.</p>
+<label class="tl">📷 Photos jodo (kai chun sakte ho, 24 tak)<input type="file" id="fbAdd" accept="image/*" multiple></label>
+<label class="tl">🎬 Video ka link (YouTube ya .mp4)<input type="text" id="fbVL" placeholder="https://youtu.be/..."></label><button class="btn sm" id="fbVAdd" type="button">+ VIDEO LINK JODO</button>
+<label class="tl">🎬 Ya video file upload (GitHub par, 25MB tak; pehle Settings me TOKEN SAVE karo)<input type="file" id="fbVU" accept="video/*"></label>
+<div id="fbEd"></div></div>
+<div class="tb hidden ed" id="tb_b"><p class="hint">Site me apna kuch bhi naya jodo: text, photo, video, button ya HTML. Badlaav sabko dikhane ke liye PUBLISH dabao.</p><div class="r2"><select id="bkType"><option value="text">Text section</option><option value="image">Photo</option><option value="video">Video</option><option value="button">Button</option><option value="html">HTML code</option></select><button class="btn sm" id="bkAdd" type="button">+ ADD</button></div><div id="bkEd"></div></div>
 <div class="tb hidden ed" id="tb_f">
 <div class="h4">OFFER TIMER + SAB CARDS PAR DISCOUNT</div><label class="tl">Offer kab tak (date + time)<input type="datetime-local" data-s="timerEnd"></label><label class="tl">Offer ka naam<input type="text" data-s="timerText"></label><label class="tl">Sab cards par discount % (khali = sirf timer dikhao)<input type="number" inputmode="numeric" data-s="offpct"></label>
-<div class="h4">COUPON CODES</div><div id="cpEd"></div><button class="btn sm" id="cpAdd">+ NAYA COUPON</button>
+<label class="tl">Refer code (neeche coupons me banao, dost ko discount deta hai; coupon chalu ho tabhi refer section dikhta hai)<input type="text" data-s="refcode"></label><div class="h4">COUPON CODES</div><div id="cpEd"></div><button class="btn sm" id="cpAdd">+ NAYA COUPON</button>
 <div class="h4">LUCKY SPIN INAAM</div><p class="hint">Har slice par upar wale coupons me se ek code likho. Khali code = "kismat nahi".</p><div id="spEd"></div><button class="btn sm" id="spAdd">+ NAYI SLICE</button>
+<div class="h4">OFFER SLIDER (UPAR KA BANNER)</div><p class="hint">Har line ek offer. Ye upar banner me ghoomte rehte hain.</p><textarea id="slTx" rows="3"></textarea>
 <div class="h4">LIVE POPUP</div><p class="hint">Sirf asli customers ke naam daalo (unki ijazat se). Har line: Naam|Card, jaise Rahul|Titan</p><textarea id="popTx" rows="4"></textarea><label class="tl">Popup chalu?<select data-s="popOn"><option value="1">Haan</option><option value="0">Nahi</option></select></label></div>
 <div class="tb hidden ed" id="tb_s">
 <div class="h4">PAYMENT</div>
@@ -247,10 +309,12 @@ footer{text-align:center;color:#5d7090;font-size:12px;padding:26px 16px 44px;bor
 <div class="h4">LOOK</div>
 <div class="r3"><label class="tl">Rang 1<input type="color" data-s="g"></label><label class="tl">Rang 2<input type="color" data-s="b"></label><label class="tl">Rang 3<input type="color" data-s="p"></label></div>
 <label class="tl">Upar ka banner (khali = nahi dikhega)<input type="text" data-s="banner"></label>
-<label class="tl">Extra CSS (advanced)<textarea rows="3" data-s="css"></textarea></label>
+<label class="tl">Swagat awaaz (loading par button dabane par bolti hai)<input type="text" data-s="voice"></label><label class="tl">Extra CSS (advanced)<textarea rows="3" data-s="css"></textarea></label>
+<div class="h4">BACKGROUND + SOUND</div><label class="tl">Live background (network + aurora)<select data-s="bgfx"><option value="1">Chalu</option><option value="0">Band</option></select></label><label class="tl">Intro music ka path/link (khali = built-in dhun)<input type="text" data-s="introSnd"></label><label class="tl">Ya intro music upload (mp3, 3MB tak, GitHub par)<input type="file" id="sIntro" accept="audio/*"></label>
+<div class="h4">SECTIONS DIKHAO / CHHUPAO</div><div id="secEd"></div>
 <div class="h4">PUBLISH (SABKO DIKHANE KE LIYE)</div><p class="hint">GitHub token: GitHub - Settings - Developer settings - Fine-grained tokens, sirf is repo par Contents: Read and write. Token yahin encrypt hokar is phone me save hota hai.</p>
 <label class="tl">GitHub username<input type="text" id="ghU"></label><label class="tl">Repo<input type="text" id="ghR"></label><label class="tl">Branch<input type="text" id="ghB"></label><label class="tl">Token<input type="password" id="ghT" autocomplete="off"></label>
-<div class="oa mt"><button class="btn sm" id="bPub">PUBLISH KARO</button><button class="btn sm gh" id="bJson">JSON COPY</button><button class="btn sm gh" id="bReset">DRAFT RESET</button></div><p class="hint" id="pubMsg"></p><textarea id="jOut" rows="4" class="hidden" readonly></textarea>
+<div class="oa mt"><button class="btn sm" id="bPub">PUBLISH KARO</button><button class="btn sm gh" id="bTok">TOKEN SAVE</button><button class="btn sm gh" id="bJson">JSON COPY</button><button class="btn sm gh" id="bReset">DRAFT RESET</button></div><p class="hint" id="pubMsg"></p><textarea id="jOut" rows="4" class="hidden" readonly></textarea>
 <div class="h4">OWNER PASSWORD BADLO</div><p class="hint">Naya email + password daalo, naya lock banega. Use code me <b>OWNER</b> wali line ki jagah paste karo.</p>
 <input type="text" id="nE" placeholder="Naya owner email" autocomplete="off"><input type="password" id="nP" placeholder="Naya password (10+ characters)" autocomplete="new-password">
 <button class="btn sm" id="nGo">NAYA LOCK BANAO</button><textarea id="nOut" rows="4" class="hidden" readonly></textarea></div>
@@ -295,8 +359,8 @@ function commit(fn){const all=users();fn(all[me]);saveU(all)}
 function countTo(t){const s=shown,t0=performance.now();(function f(n){const k=Math.min((n-t0)/900,1);shown=Math.round(s+(t-s)*k);$("cTop").textContent=fmt(shown);if(k<1)requestAnimationFrame(f)})(t0)}
 /* render */
 function render(){
- {const v=PACKS.filter(p=>p.show!==false);if(v.length)$("heroCard").innerHTML=art(v[Math.min(9,v.length-1)],true)}
- $("grid").innerHTML=PACKS.filter(p=>p.show!==false&&(filter==="all"||tierOf(p)===filter)).map(p=>{const i=PACKS.indexOf(p),b=p.badge?'<div class="badge">'+esc(p.badge)+"</div>":"";return`<div class="pack">${b}${art(p)}<div class="pi"><span>Price</span><b>${eff(p)<p.price?`<s style="color:var(--m);font-size:12px">₹${fmt(p.price)}</s> `:""}₹${fmt(eff(p))}</b></div><button data-i="${i}">Buy now</button></div>`}).join("");
+ {const v=PACKS.filter(p=>p.show!==false);if(v.length&&cfgReady)$("heroCard").innerHTML=art(v[Math.min(9,v.length-1)],true)}
+ $("grid").innerHTML=!cfgReady?Array(8).fill('<div class="pack sk"><div class="skc"></div><div class="skl"></div><div class="skb"></div></div>').join(""):PACKS.filter(p=>p.show!==false&&(filter==="all"||tierOf(p)===filter)).map(p=>{const i=PACKS.indexOf(p),b=p.badge?'<div class="badge">'+esc(p.badge)+"</div>":"";return`<div class="pack">${b}${art(p)}<div class="pi"><span>Price</span><b>${eff(p)<p.price?`<s style="color:var(--m);font-size:12px">₹${fmt(p.price)}</s> `:""}₹${fmt(eff(p))}</b></div><button data-i="${i}">Buy now</button></div>`}).join("");
  const u=me&&U();
  $("guestBox").classList.toggle("hidden",!!(me||owner));$("userBox").classList.toggle("hidden",!(me||owner));
  $("pill").classList.toggle("hidden",!me);$("gate").classList.toggle("hidden",!!me);$("ordSec").classList.toggle("hidden",!(me||G().length));$("apBox").classList.toggle("hidden",!(me||G().length));
@@ -306,7 +370,7 @@ function render(){
   $("cNum").textContent=u.card||"•••• •••• •••• ••••";$("cName").textContent=me.split("@")[0].toUpperCase();$("cBal").textContent=fmt(u.credit);
  }
  {const list=u?u.orders:G(),L={pending:me?"Owner check kar raha hai":"Owner ko bheja gaya",approved:"Approved"};
-  $("orders").innerHTML=list.length?list.slice().reverse().map(o=>`<div class="o"><div class="or"><span>${esc(o.name)} Card<br><small>${esc(o.date)} • UTR ${esc(o.utr)}</small><br><span class="sb ${o.status}">${L[o.status]}</span></span><span><b>${o.status==="approved"?"+":""}${fmt(o.dia)}</b><br><small>₹${fmt(o.price)}</small></span></div>${trk(o)}${o.status==="pending"?`<div class="oa"><button class="btn sm" data-copy="${esc(o.id)}">ORDER CODE COPY</button><a class="btn sm wa" target="_blank" rel="noopener" href="${esc(waLink(o))}">WHATSAPP</a></div>`:""}${o.note?`<div class="onote">${esc(o.note)}</div>`:""}${o.img?`<img class="oimg" src="${o.img}" alt="Owner ki photo"><div class="oa"><a class="btn sm gh" download="rohitfx-photo.jpg" href="${o.img}">PHOTO SAVE</a></div>`:""}</div>`).join(""):'<p class="empty">Abhi koi order nahi hai.</p>'}
+  $("orders").innerHTML=list.length?list.slice().reverse().map(o=>`<div class="o"><div class="or"><span>${esc(o.name)} Card<br><small>${esc(o.date)} • UTR ${esc(o.utr)}</small><br><span class="sb ${o.status}">${L[o.status]}</span></span><span><b>${o.status==="approved"?"+":""}${fmt(o.dia)}</b><br><small>₹${fmt(o.price)}</small></span></div>${trk(o)}${o.status==="approved"?`<div class="oa"><button class="btn sm" data-rc="${esc(o.id)}">RECEIPT</button></div>`:""}<div class="oa"><button class="btn sm gh" data-rb="${esc(o.id)}">DOBARA KHARIDO</button></div>${o.status==="pending"?`<div class="oa"><button class="btn sm" data-copy="${esc(o.id)}">ORDER CODE COPY</button><a class="btn sm wa" target="_blank" rel="noopener" href="${esc(waLink(o))}">WHATSAPP</a></div>`:""}${o.note?`<div class="onote">${esc(o.note)}</div>`:""}${o.img?`<img class="oimg" src="${o.img}" alt="Owner ki photo"><div class="oa"><a class="btn sm gh" download="rohitfx-photo.jpg" href="${o.img}">PHOTO SAVE</a></div>`:""}</div>`).join(""):'<p class="empty">Abhi koi order nahi hai.</p>'}
 }
 $("chips").onclick=e=>{const b=e.target.closest(".chip2");if(!b)return;filter=b.dataset.f;document.querySelectorAll(".chip2").forEach(x=>x.classList.toggle("on",x===b));render()};
 $("grid").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)openPay(+b.dataset.i)};
@@ -371,7 +435,7 @@ $("mGo").onclick=()=>{
  if(me)commit(u=>{u.uid=uid;u.orders.push(o)});else{const l=G();l.push(o);saveG(l)}
  render();$("oCode").value=orderCode(o);$("oWa").href=waLink(o);
  $("dsteps").innerHTML=me?"1. Ye Order Code copy karke owner ko WhatsApp par bhejo, saath me payment screenshot.<br>2. Owner payment check karke Approval Code bhejega.<br>3. Wo code \"Mere Orders\" me daalo, credit mil jayega.":"1. Ye Order Code copy karke owner ko WhatsApp par bhejo, saath me payment screenshot.<br>2. Owner payment check karke tumhare Free Fire UID par diamonds bhej dega.<br>Credit aur virtual card chahiye to upar Sign up karo (optional).";
- $("payForm").classList.add("hidden");$("payDone").classList.remove("hidden");toast("Order ban gaya! Code owner ko bhejo.")};
+ $("payForm").classList.add("hidden");$("payDone").classList.remove("hidden");toast("Order ban gaya! Code owner ko bhejo.");sPing()};
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copy ho gaya.")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copy ho gaya.")}catch(x){toast("Copy nahi hua, code select karke copy karo.",true)}a.remove()}}
 $("oCopy").onclick=()=>copy($("oCode").value);
 $("orders").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const o=(me?U().orders:G()).find(x=>x.id===b.dataset.copy);if(o)copy(orderCode(o))});
@@ -396,9 +460,9 @@ $("adCheck").onclick=()=>{
  <div class="oa"><button class="btn sm" id="adOk">${done?"CODE DOBARA BANAO":"APPROVE + CODE BANAO"}</button></div><div id="adRes"></div>`;
  $("adOk").onclick=()=>approve(o,done)};
 async function shaB(b){return Array.from(new Uint8Array(await subtle.digest("SHA-256",b))).map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function shrink(file){const bm=await createImageBitmap(file);let m=Math.min(1,440/Math.max(bm.width,bm.height)),w=Math.round(bm.width*m),h=Math.round(bm.height*m);
+async function shrink(file,mx=440,mb=15000){const bm=await createImageBitmap(file);let m=Math.min(1,mx/Math.max(bm.width,bm.height)),w=Math.round(bm.width*m),h=Math.round(bm.height*m);
  for(let t=0;t<8;t++){const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bm,0,0,w,h);
-  for(let q=.85;q>=.3;q-=.15){const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(bl.size<=15000)return new Uint8Array(await bl.arrayBuffer())}
+  for(let q=.85;q>=.3;q-=.15){const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(bl.size<=mb)return new Uint8Array(await bl.arrayBuffer())}
   w=Math.round(w*.8);h=Math.round(h*.8)}throw"Photo bahut badi hai."}
 async function approve(o,done){
  let ph=null;const f=$("apPh").files[0];
@@ -411,7 +475,7 @@ async function approve(o,done){
  $("adRes").innerHTML=`<div class="h4">APPROVAL CODE</div><p class="hint">Ye code customer ko WhatsApp par bhejo (copy karke paste).</p><textarea id="apOut" rows="3" readonly>${code}</textarea><div class="oa"><button class="btn sm" id="apCopy">CODE COPY</button><button class="btn sm gh" id="apLink">LINK COPY</button><button class="btn sm wa" id="apShare">SHARE</button></div>`;
  $("apCopy").onclick=()=>copy(code);$("apLink").onclick=()=>copy(link);
  $("apShare").onclick=()=>{if(navigator.share)navigator.share({text:"Rohit FX Approval Code:\n"+code}).catch(()=>{});else copy(code)}}
-function tab(k){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tb===k));document.querySelectorAll(".tb").forEach(d=>d.classList.toggle("hidden",d.id!=="tb_"+k));if(k==="c")cardsEd();if(k==="t")textsEd();if(k==="s"||k==="f"){sFill();if(k==="f")offEd()}}
+function tab(k){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tb===k));document.querySelectorAll(".tb").forEach(d=>d.classList.toggle("hidden",d.id!=="tb_"+k));if(k==="c")cardsEd();if(k==="k")fbEd();if(k==="b")bkEd();if(k==="t")textsEd();if(k==="s"||k==="f"){sFill();if(k==="f")offEd()}}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.tb)};
 const saveDraft=()=>ls.set("rfx5_draft",JSON.stringify(CFG));
 function edited(){saveDraft();PACKS=CFG.packs;applyConfig()}
@@ -476,25 +540,25 @@ const TX=[["brand","Logo (upar)",()=>document.querySelector("header .brand")],["
 ["st2h","Step 2 title",()=>document.querySelector("#how .steps>.st:nth-child(2) h4")],["st2p","Step 2 text",()=>document.querySelector("#how .steps>.st:nth-child(2) p")],
 ["st3h","Step 3 title",()=>document.querySelector("#how .steps>.st:nth-child(3) h4")],["st3p","Step 3 text",()=>document.querySelector("#how .steps>.st:nth-child(3) p")],
 ["vc_h","Virtual card heading",()=>$("vcard").closest("section").querySelector(".sh h3")],["vc_p","Virtual card text",()=>$("vcard").closest("section").querySelector(".sh p")],
-["faq_h","FAQ heading",()=>FSEC.querySelector(".sh h3")],["foot","Footer",()=>document.querySelector("footer")]];
+["fb_h","Feedback heading",()=>$("fbSec").querySelector(".sh h3")],["fb_p","Feedback text",()=>$("fbSec").querySelector(".sh p")],["faq_h","FAQ heading",()=>FSEC.querySelector(".sh h3")],["foot","Footer",()=>document.querySelector("footer")]];
 const TDEF={};TX.forEach(([k,l,f])=>{TDEF[k]=f().innerHTML});
 const FAQ0=[...FSEC.querySelectorAll("details")].map(d=>({q:d.querySelector("summary").innerHTML,a:d.querySelector("p").innerHTML}));
-const defS={upi:UPI_ID,upn:UPI_NAME,wa:OWNER_WA,g:"#00ffa3",b:"#00b4ff",p:"#a855f7",banner:"",css:"",timerEnd:"",timerText:"Limited offer",offpct:"",popOn:"1"};
-const defCp=[{code:"SPIN3",pct:3,on:true},{code:"SPIN5",pct:5,on:true},{code:"RFX10",pct:10,on:false}],defSp=[{label:"3% OFF",code:"SPIN3"},{label:"Try again",code:""},{label:"5% OFF",code:"SPIN5"},{label:"Try again",code:""},{label:"3% OFF",code:"SPIN3"},{label:"Try again",code:""}],defPop=[];
+const defS={upi:UPI_ID,upn:UPI_NAME,wa:OWNER_WA,g:"#00ffa3",b:"#00b4ff",p:"#a855f7",banner:"",css:"",timerEnd:"",timerText:"Limited offer",offpct:"",popOn:"1",refcode:"DOST5",bgfx:"1",introSnd:"",voice:"रोहित एफएक्स में आपका स्वागत है। अपना डायमंड कार्ड चुनें।"};
+const defCp=[{code:"SPIN3",pct:3,on:true},{code:"SPIN5",pct:5,on:true},{code:"RFX10",pct:10,on:false},{code:"DOST5",pct:5,on:false}],defSp=[{label:"3% OFF",code:"SPIN3"},{label:"Try again",code:""},{label:"5% OFF",code:"SPIN5"},{label:"Try again",code:""},{label:"3% OFF",code:"SPIN3"},{label:"Try again",code:""}],defPop=[];
 const clone=o=>JSON.parse(JSON.stringify(o));
-const mk=o=>({t:(o&&o.t)||{},packs:(o&&o.packs&&o.packs.length)?clone(o.packs):defPacks(),faq:(o&&o.faq&&o.faq.length)?clone(o.faq):clone(FAQ0),s:Object.assign({},defS,(o&&o.s)||{}),coupons:Array.isArray(o&&o.coupons)?clone(o.coupons):clone(defCp),spin:(o&&o.spin&&o.spin.length>1)?clone(o.spin):clone(defSp),pop:Array.isArray(o&&o.pop)?clone(o.pop):clone(defPop)});
-let CFG=mk(null),REMOTE=mk(null);PACKS=CFG.packs;
+const mk=o=>({t:(o&&o.t)||{},packs:(o&&o.packs&&o.packs.length)?clone(o.packs):defPacks(),faq:(o&&o.faq&&o.faq.length)?clone(o.faq):clone(FAQ0),s:Object.assign({},defS,(o&&o.s)||{}),coupons:Array.isArray(o&&o.coupons)?clone(o.coupons):clone(defCp),spin:(o&&o.spin&&o.spin.length>1)?clone(o.spin):clone(defSp),pop:Array.isArray(o&&o.pop)?clone(o.pop):clone(defPop),fb:Array.isArray(o&&o.fb)?o.fb.map(x=>({k:x.k||"img",src:x.src||x.img||"",cap:x.cap||"",name:x.name||"",stars:x.stars==null?5:x.stars})):[],blocks:Array.isArray(o&&o.blocks)?clone(o.blocks):[],slides:Array.isArray(o&&o.slides)?clone(o.slides):[],hide:Array.isArray(o&&o.hide)?clone(o.hide):[]});
+let cfgReady=false,CFG=mk(null),REMOTE=mk(null);PACKS=CFG.packs;
 function applyConfig(){
  TX.forEach(([k,l,f])=>{const v=CFG.t[k];f().innerHTML=(v!=null&&v!=="")?v:TDEF[k]});
- const r=document.documentElement.style;["g","b","p"].forEach(c=>r.setProperty("--"+c,CFG.s[c]||defS[c]));
- let bn=$("bn");if(!bn){bn=document.createElement("div");bn.id="bn";document.body.prepend(bn)}bn.textContent=CFG.s.banner||"";bn.classList.toggle("hidden",!CFG.s.banner);
+ applyColors();
+ let bn=$("bn");if(!bn){bn=document.createElement("div");bn.id="bn";document.body.prepend(bn)}{const L=[CFG.s.banner,...(CFG.slides||[])].filter(Boolean);bnI=0;bn.textContent=L[0]||"";bn.classList.toggle("hidden",!L.length)}
  let cs=$("xcss");if(!cs){cs=document.createElement("style");cs.id="xcss";document.head.appendChild(cs)}cs.textContent=CFG.s.css||"";
  FSEC.querySelectorAll("details").forEach(d=>d.remove());FSEC.insertAdjacentHTML("beforeend",CFG.faq.map(x=>`<details><summary>${x.q}</summary><p>${x.a}</p></details>`).join(""));
- renderWheel();feat();render()}
+ renderWheel();feat();renderX();render()}
 function setCfg(c){CFG=c;PACKS=c.packs;applyConfig()}
 function useDraft(){const d=rd("rfx5_draft",null);setCfg(d?mk(d):clone(REMOTE))}
 function ownerOff(){setCfg(REMOTE)}
-fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){REMOTE=mk(j);if(!owner)setCfg(REMOTE)}}).catch(()=>{});
+fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){REMOTE=mk(j);if(!owner)CFG=clone(REMOTE),PACKS=CFG.packs}}).catch(()=>{}).finally(()=>{cfgReady=true;applyConfig()});setTimeout(()=>{if(!cfgReady){cfgReady=true;applyConfig()}},2500);
 /* customer: approval code */
 async function applyCode(raw){
  raw=raw.replace(/\s+/g,"");if(raw.includes("#a="))raw=raw.split("#a=")[1];if(!raw)throw"Pehle Approval Code paste karo";
@@ -511,7 +575,7 @@ async function applyCode(raw){
  const before=U().credit;
  commit(u=>{const x=u.orders.find(q=>q.id===id);x.status="approved";if(nt)x.note=nt;if(img)x.img=img;u.credit+=x.dia;if(!u.card)u.card="7777 "+Array.from({length:3},()=>1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000).join(" ")});
  render();countTo(U().credit);const p=$("pill");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");window.scrollTo({top:0,behavior:"smooth"});return"+"+fmt(U().credit-before)+" credit add ho gaya!"}
-$("apBtn").onclick=async()=>{try{const m=await applyCode($("apIn").value);$("apIn").value="";toast(m)}catch(e){toast(typeof e==="string"?e:"Code padh nahi paya. Poora code paste karo.",true)}};
+$("apBtn").onclick=async()=>{try{const m=await applyCode($("apIn").value);$("apIn").value="";toast(m);if(/credit/.test(m))sCoin();else sPing()}catch(e){toast(typeof e==="string"?e:"Code padh nahi paya. Poora code paste karo.",true)}};
 if(location.hash.startsWith("#a=")){$("apIn").value=location.hash.slice(3);history.replaceState(null,"",location.pathname);setTimeout(()=>{if(me||G().length)$("apBtn").click();else toast("Login karo, fir Approval Code wale box me apply dabao.",true)},2500)}
 /* offers, spin, popup, tracker, whatsapp, app install */
 const offOn=()=>+CFG.s.offpct>0&&CFG.s.timerEnd&&new Date(CFG.s.timerEnd).getTime()>Date.now();
@@ -544,10 +608,10 @@ function renderWheel(){const sp=CFG.spin,n=sp.length,deg=360/n,W=$("wd");
  W.innerHTML=sp.map((x,i)=>`<span style="transform:rotate(${(i+.5)*deg-90}deg) translate(46px,-7px)">${esc(x.label)}</span>`).join("");
  const used=ls.get("rfx6_spin")===new Date().toDateString();$("spBtn").disabled=used;$("spBtn").textContent=used?"KAL PHIR GHUMAO":"GHUMAO!"}
 $("spBtn").onclick=()=>{const sp=CFG.spin,n=sp.length,deg=360/n,i=Math.floor(Math.random()*n);$("spBtn").disabled=true;ls.set("rfx6_spin",new Date().toDateString());
- wrot=wrot-wrot%360+360*6+(360-(i+.5)*deg);$("wd").style.transform="rotate("+wrot+"deg)";
+ wrot=wrot-wrot%360+360*6+(360-(i+.5)*deg);$("wd").style.transform="rotate("+wrot+"deg)";spinTicks();
  setTimeout(()=>{const pz=sp[i],c=pz.code&&cpOf(pz.code),r=$("spRes");
-  if(c){ls.set("rfx6_cpn",String(c.code).toUpperCase());r.innerHTML="🎉 Mubarak! <b>"+esc(pz.label)+"</b> jeete. Coupon <b>"+esc(String(c.code).toUpperCase())+"</b> payment ke time apne aap lag jayega."}
-  else r.textContent="Is baar kismat nahi. Kal phir try karo!";$("spBtn").textContent="KAL PHIR GHUMAO"},4400)};
+  if(c){ls.set("rfx6_cpn",String(c.code).toUpperCase());sWin(pz.label);r.innerHTML="🎉 Mubarak! <b>"+esc(pz.label)+"</b> jeete. Coupon <b>"+esc(String(c.code).toUpperCase())+"</b> payment ke time apne aap lag jayega."}
+  else{r.textContent="Is baar kismat nahi. Kal phir try karo!";sLose()}$("spBtn").textContent="KAL PHIR GHUMAO"},4400)};
 /* live popup (owner ke daale hue naam) */
 function popLoop(){const l=CFG.pop;if(CFG.s.popOn==="0"||!l.length)return;const x=l[Math.floor(Math.random()*l.length)];let e=$("lpop");if(!e){e=document.createElement("div");e.id="lpop";document.body.appendChild(e)}
  e.innerHTML="🔥 <b>"+esc(x.n)+"</b> ne abhi <b>"+esc(x.c)+"</b> card liya<small>"+(1+Math.floor(Math.random()*9))+" min pehle</small>";e.classList.add("show");setTimeout(()=>e.classList.remove("show"),4500)}
@@ -558,12 +622,170 @@ setTimeout(()=>{popLoop();setInterval(popLoop,14000)},10000);
  const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:"application/manifest+json"}));document.head.appendChild(l)}catch(e){}
  let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e});
  const cta=document.querySelector(".cta");if(cta){const b=document.createElement("button");b.className="btn gh sm";b.id="bInst";b.textContent="📲 APP INSTALL";b.onclick=()=>{if(dp){dp.prompt();dp=null}else toast("Chrome menu (⋮) me 'Add to Home screen' dabao.")};cta.appendChild(b)}})();
+/* sound engine v2 (reverb + FM bells + filtered noise), voice, confetti, feedback v2 */
+let AC=null,MG=null,RV=null,introAt=0;const sndOn=()=>ls.get("rfx7_snd")!=="0";
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();const cp=AC.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=4;MG=AC.createGain();MG.gain.value=.9;MG.connect(cp);cp.connect(AC.destination);RV=AC.createConvolver();const n=Math.floor(AC.sampleRate*1.8),b=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}RV.buffer=b;const wg=AC.createGain();wg.gain.value=.34;RV.connect(wg);wg.connect(MG)}catch(e){AC=null}}if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC}
+function outN(n,wet){n.connect(MG);if(wet){const s=AC.createGain();s.gain.value=wet;n.connect(s);s.connect(RV)}}
+function osc(f,t,d,o){o=o||{};const a=ac();if(!a||!sndOn())return;try{const t0=a.currentTime+t,g=a.createGain(),lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=o.lp||6000;g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(o.v||.15,t0+(o.a||.012));g.gain.exponentialRampToValueAtTime(.0001,t0+d);(o.det?[-o.det,o.det]:[0]).forEach(dt=>{const x=a.createOscillator();x.type=o.type||"sine";x.frequency.setValueAtTime(f,t0);if(o.f2)x.frequency.exponentialRampToValueAtTime(o.f2,t0+d);x.detune.value=dt;x.connect(lp);x.start(t0);x.stop(t0+d+.05)});lp.connect(g);outN(g,o.wet)}catch(e){}}
+function bell(f,t,d,v,wet){const a=ac();if(!a||!sndOn())return;try{const t0=a.currentTime+t,g=a.createGain(),c=a.createOscillator(),m=a.createOscillator(),mg=a.createGain();c.frequency.value=f;m.frequency.value=f*3.5;mg.gain.setValueAtTime(f*1.6,t0);mg.gain.exponentialRampToValueAtTime(.01,t0+d*.7);m.connect(mg);mg.connect(c.frequency);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v||.14,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+d);c.connect(g);outN(g,wet==null?.5:wet);c.start(t0);m.start(t0);c.stop(t0+d+.05);m.stop(t0+d+.05)}catch(e){}}
+function noise(t,d,o){o=o||{};const a=ac();if(!a||!sndOn())return;try{const t0=a.currentTime+t,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),dd=b.getChannelData(0);for(let i=0;i<n;i++)dd[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type=o.type||"bandpass";f.Q.value=o.q||1.2;f.frequency.setValueAtTime(o.f1||800,t0);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t0+d);const g=a.createGain();g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(o.v||.2,t0+(o.a||d*.5));g.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(f);f.connect(g);outN(g,o.wet);s.start(t0)}catch(e){}}
+const sx={
+ click(){osc(1500,0,.07,{v:.06,f2:950,a:.003});noise(0,.025,{f1:6000,type:"highpass",v:.035,a:.002})},
+ tick(t,i){const f=i%2?1900:2400;noise(t,.03,{f1:f,q:7,v:.14,a:.002});osc(f/2,t,.06,{type:"triangle",v:.06,a:.002})},
+ win(){[523.3,659.3,784,1046.5,1318.5].forEach((f,i)=>bell(f,i*.09,1.3,.13,.6));[261.6,329.6,392].forEach(f=>osc(f,0,1.5,{type:"sawtooth",v:.045,lp:1800,det:6,a:.05,wet:.5}));noise(.35,.9,{f1:6000,f2:9000,type:"highpass",v:.05,a:.2,wet:.5})},
+ lose(){osc(392,0,.5,{type:"triangle",v:.11,lp:1400,f2:360,wet:.4});osc(311,.3,.8,{type:"triangle",v:.11,lp:1200,f2:270,wet:.4})},
+ coin(){bell(1568,0,.6,.12,.5);bell(2093,.09,1,.12,.6)},
+ ping(){bell(880,0,.6,.1,.5);bell(1320,.11,.8,.1,.6)},
+ intro(){const T=3.2;osc(55,0,T,{v:.2,f2:110,a:1.5,wet:.1});noise(0,T,{f1:200,f2:5200,q:2.5,v:.16,a:T*.9,wet:.3});
+  [0,4,7,12,16,19,24].forEach((s,i)=>osc(440*Math.pow(2,s/12),i*.45,.55,{type:"triangle",v:.05,lp:3500,wet:.5}));
+  osc(90,T,.9,{v:.42,f2:38,a:.004});noise(T,1.4,{f1:3200,f2:400,type:"lowpass",v:.26,a:.01,wet:.4});
+  [261.6,329.6,392,523.3,659.3].forEach(f=>osc(f,T,2.4,{type:"sawtooth",v:.05,lp:2400,det:7,a:.02,wet:.5}));[1046.5,1318.5,1568,2093].forEach((f,i)=>bell(f,T+.05+i*.07,1.9,.09,.7))}
+};
+function speak(t){if(!sndOn()||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="hi-IN";u.rate=.95;const v=speechSynthesis.getVoices().find(x=>/^hi/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function spinTicks(){const N=34,T=4.1;for(let k=0;k<N;k++)sx.tick(T*Math.pow(k/N,1.8),k)}
+function sWin(label){sx.win();confetti();speak("बधाई हो! आपने "+label+" जीता")}
+function sLose(){sx.lose();speak("इस बार किस्मत नहीं, कल फिर कोशिश करो")}
+function sCoin(){sx.coin();confetti()}
+function sPing(){sx.ping()}
+function playIntro(){if(introAt||!sndOn())return;introAt=Date.now();try{if(CFG.s.introSnd){const a=new Audio(CFG.s.introSnd);a.volume=.9;a.play().catch(()=>sx.intro())}else sx.intro()}catch(e){}setTimeout(()=>speak(CFG.s.voice),2300);const b=$("lsnd");if(b)b.classList.add("hidden")}
+const holdMs=()=>introAt?Math.max(450,introAt+3700-Date.now()):450;
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const C=["#00ffa3","#00b4ff","#a855f7","#ffd166","#ff4d7a"];for(let i=0;i<46;i++){const e=document.createElement("i");e.className="cf";e.style.cssText="left:"+Math.random()*100+"%;background:"+C[i%5]+";animation-delay:"+Math.random()*.5+"s;animation-duration:"+(1.8+Math.random()*1.4)+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+document.addEventListener("click",e=>{if(e.target.closest("button,.btn,.chip2"))sx.click()});
+{const b=document.createElement("button");b.id="snd";b.type="button";b.setAttribute("aria-label","Sound");const up=()=>b.textContent=sndOn()?"🔊":"🔇";up();b.onclick=e=>{e.stopPropagation();ls.set("rfx7_snd",sndOn()?"0":"1");up();if(sndOn())sx.ping();else if(window.speechSynthesis)speechSynthesis.cancel()};document.body.appendChild(b)}
+$("lsnd").onclick=e=>{e.stopPropagation();ls.set("rfx7_snd","1");$("snd").textContent="🔊";ac();playIntro()};
+{const first=()=>{ac();if(!$("loader").classList.contains("hide"))playIntro()};document.addEventListener("pointerdown",first,{once:true});document.addEventListener("keydown",first,{once:true});setTimeout(()=>{if(AC&&AC.state==="running")playIntro()},50)}
+for(let k=0;k<9;k++){const s=document.createElement("span");s.className="dm";s.textContent="💎";s.style.cssText="--x:"+Math.floor(Math.random()*92)+"%;--s:"+(14+Math.floor(Math.random()*16))+"px;--d:"+(5+Math.random()*5).toFixed(1)+"s;animation-delay:"+(Math.random()*4).toFixed(1)+"s";$("sparks").appendChild(s)}
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.08});document.querySelectorAll("section:not(.hero)").forEach(s=>{s.classList.add("rv");io.observe(s)})}
+/* helpers: url safety, video embed, uploads */
+const safeUrl=u=>/^(https?:|\/|media\/|#|tel:|mailto:)/i.test(String(u))?String(u):"#";
+function vidHtml(u){u=String(u||"").trim();if(!u)return"";const y=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+ if(y)return'<div class="vwrap"><iframe src="https://www.youtube.com/embed/'+y[1]+'" loading="lazy" allowfullscreen allow="encrypted-media;picture-in-picture" title="video"></iframe></div>';
+ if(/\.(mp4|webm|mov|m4v)(\?|$)/i.test(u)||/^media\//.test(u))return'<video class="vid" src="'+esc(safeUrl(u))+'" controls playsinline preload="metadata"></video>';
+ return'<a class="btn sm" href="'+esc(safeUrl(u))+'" target="_blank" rel="noopener">▶ VIDEO DEKHO</a>'}
+async function fileDataUrl(f,mx,mb){const b=await shrink(f,mx,mb);let s="";b.forEach(x=>s+=String.fromCharCode(x));return"data:image/jpeg;base64,"+btoa(s)}
+async function ghUpload(file,folder,maxMB){if(file.size>maxMB*1048576)throw"File "+maxMB+"MB se badi hai.";
+ const st=rd("rfx5_gh",{});if(!st.t||!st.u||!st.r)throw"Pehle Settings me GitHub details + token daalkar TOKEN SAVE dabao.";
+ const t=await decTok(st.t),buf=new Uint8Array(await file.arrayBuffer());let bin="";for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
+ const ext=((file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5))||"bin",path=folder+"/"+Date.now().toString(36)+"."+ext;
+ const res=await fetch("https://api.github.com/repos/"+st.u+"/"+st.r+"/contents/"+path,{method:"PUT",headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},body:JSON.stringify({message:"Rohit FX upload",content:btoa(bin),branch:st.b||"main"})});
+ if(!res.ok)throw"Upload fail ("+res.status+"). Token me Contents: Read and write hai?";return path}
+$("bTok").onclick=async()=>{const m=$("pubMsg");try{const u=$("ghU").value.trim(),r=$("ghR").value.trim(),b=$("ghB").value.trim()||"main",t=$("ghT").value.trim(),st=rd("rfx5_gh",{});if(t)st.t=await encTok(t);if(!st.t)throw"Token daalo.";ls.set("rfx5_gh",JSON.stringify({u,r,b,t:st.t}));$("ghT").value="";$("ghT").placeholder="(saved - khali chhodo)";m.textContent="Token save ho gaya."}catch(e){m.textContent=typeof e==="string"?e:"Error"}};
+/* feedback v2 (photos + videos + stars) */
+document.body.insertAdjacentHTML("beforeend",'<div id="lb" class="modal"><img id="lbi" alt=""></div>');
+$("lb").onclick=()=>$("lb").classList.remove("show");
+$("fbRow").onclick=e=>{const i=e.target.closest("img");if(i){$("lbi").src=i.src;$("lb").classList.add("show")}};
+function fbCard(x){const n=x.stars==null?5:+x.stars,st=n?'<span class="stars">'+"★".repeat(n)+"☆".repeat(5-n)+"</span><br>":"";const m=x.k==="vid"?vidHtml(x.src):'<img src="'+esc(x.src)+'" alt="Feedback" loading="lazy">';
+ return'<figure class="'+(x.k==="vid"?"fv":"")+'">'+m+"<figcaption>"+(x.name?"<b>"+esc(x.name)+"</b> ":"")+st+esc(x.cap||"")+"</figcaption></figure>"}
+function renderFb(){const l=CFG.fb||[];$("fbSec").classList.toggle("hidden",!l.length);$("fbRow").innerHTML=l.map(fbCard).join("");const rs=l.filter(x=>(x.stars==null?5:+x.stars)>0);$("fbSum").innerHTML=rs.length?"⭐ <b>"+(rs.reduce((a,x)=>a+(x.stars==null?5:+x.stars),0)/rs.length).toFixed(1)+"</b> / 5 &nbsp;•&nbsp; "+l.length+" feedback":""}
+function fbEd(){$("fbEd").innerHTML=CFG.fb.length?CFG.fb.map((x,i)=>`<div class="er5" data-bi="${i}"><div style="display:flex;gap:10px;align-items:center">${x.k==="vid"?'<div style="width:70px;height:70px;border-radius:8px;background:#0a1a2c;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">🎬</div>':`<img src="${esc(x.src)}" width="70" height="70" style="object-fit:cover;border-radius:8px;flex:none" alt="">`}<div style="flex:1;min-width:0"><input type="text" data-k="name" maxlength="30" placeholder="Customer ka naam" value="${esc(x.name||"")}"><input type="text" data-k="cap" maxlength="140" placeholder="Feedback / caption" value="${esc(x.cap||"")}"></div></div><div class="r2"><label>Stars<select data-k="stars">${[5,4,3,2,1,0].map(n=>`<option value="${n}"${(x.stars==null?5:x.stars)===n?" selected":""}>${n?"★".repeat(n):"Stars nahi"}</option>`).join("")}</select></label>${x.k==="vid"?`<label>Video link<input type="text" data-k="src" value="${esc(x.src)}"></label>`:"<span></span>"}</div><div class="oa"><button class="btn sm gh" data-up="${i}">↑</button><button class="btn sm gh" data-dn="${i}">↓</button><button class="btn sm red" data-bd="${i}">DELETE</button></div></div>`).join(""):'<p class="empty">Abhi koi feedback nahi.</p>'}
+$("fbEd").addEventListener("input",e=>{const r=e.target.closest("[data-bi]"),k=e.target.dataset.k;if(r&&k){CFG.fb[+r.dataset.bi][k]=k==="stars"?+e.target.value:e.target.value;edited()}});
+$("fbEd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const f=CFG.fb;
+ if(b.dataset.bd!=null){if(!confirm("Ye hatayein?"))return;f.splice(+b.dataset.bd,1)}
+ else if(b.dataset.up!=null){const i=+b.dataset.up;if(i>0)[f[i-1],f[i]]=[f[i],f[i-1]]}
+ else if(b.dataset.dn!=null){const i=+b.dataset.dn;if(i<f.length-1)[f[i+1],f[i]]=[f[i],f[i+1]]}else return;
+ fbEd();edited()});
+$("fbAdd").onchange=async e=>{const fs=[...e.target.files];let n=0;for(const f of fs){if(CFG.fb.length>=24){toast("Maximum 24",true);break}try{CFG.fb.push({k:"img",src:await fileDataUrl(f,640,45000),cap:"",name:"",stars:5});n++}catch(x){}}e.target.value="";fbEd();edited();toast(n+" photo judi. Publish karna mat bhoolna.")};
+$("fbVAdd").onclick=()=>{const u=$("fbVL").value.trim();if(!u)return toast("Video ka link daalo",true);if(CFG.fb.length>=24)return toast("Maximum 24",true);CFG.fb.push({k:"vid",src:u,cap:"",name:"",stars:5});$("fbVL").value="";fbEd();edited();toast("Video jud gaya")};
+$("fbVU").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{toast("Upload ho raha hai, ruko...");const p=await ghUpload(f,"media",25);CFG.fb.push({k:"vid",src:p,cap:"",name:"",stars:5});fbEd();edited();toast("Video upload ho gaya (site par 1-2 min me chalega)")}catch(x){toast(typeof x==="string"?x:"Upload fail",true)}e.target.value=""};
+/* calculator, receipt, refer, tilt, counters */
+function calc(src){const d=+$("cdD").value,b=+$("cdB").value,v=PACKS.filter(p=>p.show!==false),R=$("cdR");let p=null,t="";
+ if(src==="d"&&d>0){$("cdB").value="";p=v.filter(x=>x.dia>=d).sort((a,b)=>eff(a)-eff(b))[0];t=p?fmt(d)+" diamond ke liye sabse sasta card:":"";if(!p&&v.length){p=v.slice().sort((a,b)=>b.dia-a.dia)[0];t="Itna bada card nahi hai. Sabse bada card:"}}
+ else if(src==="b"&&b>0){$("cdD").value="";p=v.filter(x=>eff(x)<=b).sort((a,b)=>b.dia-a.dia)[0];t="₹"+fmt(b)+" me sabse zyada diamonds:"}
+ R.innerHTML=p?`<div class="cdc">${esc(t)}<br><b>${esc(p.name)} card</b> • ${fmt(p.dia)} 💎 • ₹${fmt(eff(p))}<br><small>₹100 me ${fmt(Math.round(p.dia/eff(p)*100))} diamonds</small><br><button class="btn sm" data-pi="${PACKS.indexOf(p)}" style="margin-top:8px">YE CARD LO</button></div>`:((d>0||b>0)?'<p class="hint">Is budget me koi card nahi mila.</p>':"")}
+$("cdD").oninput=()=>calc("d");$("cdB").oninput=()=>calc("b");
+$("cdR").onclick=e=>{const b=e.target.closest("[data-pi]");if(b)openPay(+b.dataset.pi)};
+document.body.insertAdjacentHTML("beforeend",'<div id="rcm" class="modal"><div class="box"><button class="x" id="rcX" aria-label="Band karo">✕</button><img id="rcI" alt="Receipt" style="width:100%;border-radius:12px"><div class="oa" style="justify-content:center;margin-top:10px"><a class="btn sm" id="rcSave" download="RohitFX-receipt.png">SAVE KARO</a><button class="btn sm wa" id="rcShare" type="button">SHARE</button></div></div></div>');
+function receipt(o){const c=document.createElement("canvas");c.width=760;c.height=500;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,760,500);g.addColorStop(0,"#04101f");g.addColorStop(1,"#08203a");x.fillStyle=g;x.fillRect(0,0,760,500);
+ x.strokeStyle="#00ffa3";x.lineWidth=3;x.strokeRect(14,14,732,472);
+ x.fillStyle="#00ffa3";x.font="900 34px Orbitron,sans-serif";x.fillText("ROHIT FX",40,70);x.fillStyle="#8fa5c8";x.font="600 17px Rajdhani,sans-serif";x.fillText("PAYMENT RECEIPT",40,96);
+ x.fillStyle="#00ffa3";x.fillRect(556,44,164,42);x.fillStyle="#00130d";x.font="700 18px Rajdhani,sans-serif";x.textAlign="center";x.fillText("APPROVED",638,72);x.textAlign="left";
+ [["Order ID",o.id],["Card",o.name+" Card"],["Diamonds",fmt(o.dia)],["Amount paid","Rs "+fmt(o.price)],["Free Fire UID",o.uid],["UTR",o.utr],["Date",o.date]].forEach(([k,v],i)=>{const y=150+i*42;x.fillStyle="#8fa5c8";x.font="600 19px Rajdhani,sans-serif";x.fillText(k,40,y);x.fillStyle="#e8f0ff";x.font="700 21px Rajdhani,sans-serif";x.textAlign="right";x.fillText(String(v),720,y);x.textAlign="left";x.strokeStyle="#17253f";x.lineWidth=1;x.beginPath();x.moveTo(40,y+14);x.lineTo(720,y+14);x.stroke()});
+ x.fillStyle="#8fa5c8";x.font="600 13px Rajdhani,sans-serif";x.fillText("Free Fire Garena ka trademark hai. Ye receipt Rohit FX ne banayi hai.",40,466);return c.toDataURL("image/png")}
+$("orders").addEventListener("click",e=>{const b=e.target.closest("[data-rc]");if(!b)return;const o=(me?U().orders:G()).find(x=>x.id===b.dataset.rc);if(!o)return;const u=receipt(o);$("rcI").src=u;$("rcSave").href=u;$("rcm").classList.add("show")});
+$("rcX").onclick=()=>$("rcm").classList.remove("show");$("rcm").addEventListener("click",e=>{if(e.target===$("rcm"))$("rcm").classList.remove("show")});
+$("rcShare").onclick=async()=>{try{const bl=await(await fetch($("rcI").src)).blob(),f=new File([bl],"RohitFX-receipt.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else toast("SAVE KARO dabake gallery me save karo, fir WhatsApp se bhejo.")}catch(e){}};
+/* refer */
+function refMsg(){const c=cpOf(CFG.s.refcode||"DOST5");return c?"Rohit FX se Free Fire diamond cards lo 💎 Code "+String(c.code).toUpperCase()+" se "+c.pct+"% off: "+location.origin+location.pathname:""}
+function renderRef(){const c=cpOf(CFG.s.refcode||"DOST5");$("refSec").classList.toggle("hidden",!c);if(c)$("refP").innerHTML="Dost ko ye code do: <b>"+esc(String(c.code).toUpperCase())+"</b>. Use "+c.pct+"% off milega."}
+$("refBtn").onclick=()=>{const m=refMsg();if(navigator.share)navigator.share({text:m}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank")};
+$("refCopy").onclick=()=>copy(refMsg());
+/* counters */
+function countUp(){document.querySelectorAll(".stats b").forEach(b=>{const m=b.textContent.match(/\d[\d,]*/);if(!m)return;const n=+m[0].replace(/,/g,""),pre=b.textContent.slice(0,m.index),suf=b.textContent.slice(m.index+m[0].length),t0=performance.now();(function f(t){const k=Math.min((t-t0)/1400,1);b.textContent=pre+fmt(Math.round(n*(1-Math.pow(1-k,3))))+suf;if(k<1)requestAnimationFrame(f)})(t0)})}
+setTimeout(countUp,5700);
+/* 3D tilt */
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){let tl=null;const rs=()=>{if(tl){tl.style.transform="";tl=null}};
+ document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("#grid .cardart,#heroCard .cardart");if(!t){rs();return}if(tl&&tl!==t)rs();tl=t;const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.style.transform="perspective(700px) rotateY("+px*18+"deg) rotateX("+(-py*18)+"deg) scale(1.03)"});
+ document.addEventListener("pointerup",rs);document.addEventListener("pointercancel",rs);
+ addEventListener("deviceorientation",e=>{if(tl||e.gamma==null)return;const h=document.querySelector("#heroCard .cardart");if(!h)return;const cl=(v,m)=>Math.max(-m,Math.min(m,v));h.style.transform="perspective(700px) rotateY("+cl(e.gamma*.5,14)+"deg) rotateX("+cl(-(e.beta-50)*.35,12)+"deg)"})}
+/* v10: background fx, themes, slider, compare, builder, hide-sections */
+const THEMES={neon:["#00ffa3","#00b4ff","#a855f7"],gold:["#ffd166","#ff9f1c","#ff6b35"],fire:["#ff6b6b","#ff9f43","#ee5a24"],ice:["#7ee8fa","#80ff72","#4e9af1"]};
+function applyColors(){const th=THEMES[ls.get("rfx8_th")],r=document.documentElement.style;["g","b","p"].forEach((c,i)=>r.setProperty("--"+c,th?th[i]:(CFG.s[c]||defS[c])))}
+{const b=document.createElement("button");b.id="thm";b.type="button";b.textContent="🎨";b.setAttribute("aria-label","Theme");b.onclick=e=>{e.stopPropagation();const k=Object.keys(THEMES),c=ls.get("rfx8_th")||"neon";const n=k[(k.indexOf(c)+1)%k.length];ls.set("rfx8_th",n);applyColors();toast("Theme: "+n.toUpperCase())};document.body.appendChild(b)}
+const SECS=[["stats","Stats bar",()=>document.querySelector(".stats").closest("section")],["calc","Diamond calculator",()=>$("calcSec")],["cmp","Card compare",()=>$("cmpSec")],["spin","Lucky spin",()=>$("spinSec")],["how","Kaise kaam karta hai",()=>$("how")],["vc","Virtual card",()=>$("vcard").closest("section")],["faq","FAQ",()=>FSEC]];
+function applyHide(){SECS.forEach(([k,l,f])=>f().classList.toggle("xh",(CFG.hide||[]).includes(k)))}
+function secEdFill(){$("secEd").innerHTML=SECS.map(([k,l])=>`<label class="ck"><input type="checkbox" data-hs="${k}" ${(CFG.hide||[]).includes(k)?"":"checked"}> ${l} dikhao</label>`).join("")}
+$("secEd").addEventListener("change",e=>{const k=e.target.dataset.hs;if(!k)return;CFG.hide=(CFG.hide||[]).filter(x=>x!==k);if(!e.target.checked)CFG.hide.push(k);edited()});
+{const o=sFill;sFill=function(){o();secEdFill()}}
+{const o=offEd;offEd=function(){o();$("slTx").value=(CFG.slides||[]).join("\n")}}
+$("slTx").addEventListener("input",e=>{CFG.slides=e.target.value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,10);edited()});
+$("sIntro").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{toast("Upload ho raha hai...");const p=await ghUpload(f,"media",3);CFG.s.introSnd=p;edited();sFill();toast("Intro music upload ho gaya")}catch(x){toast(typeof x==="string"?x:"Upload fail",true)}e.target.value=""};
+/* offers slider */
+let bnI=0;setInterval(()=>{const bn=$("bn");if(!bn)return;const L=[CFG.s.banner,...(CFG.slides||[])].filter(Boolean);bn.classList.toggle("hidden",!L.length);if(L.length<2)return;bnI=(bnI+1)%L.length;bn.style.opacity=0;setTimeout(()=>{bn.textContent=L[bnI%L.length];bn.style.opacity=1},260)},3800);
+/* compare */
+function fillCmp(){const v=PACKS.filter(p=>p.show!==false),A=$("cmA"),B=$("cmB"),pa=A.value,pb=B.value,o=v.map((p,i)=>`<option value="${i}">${esc(p.name)} - ₹${fmt(eff(p))}</option>`).join("");A.innerHTML=o;B.innerHTML=o;A.value=(pa!==""&&+pa<v.length)?pa:0;B.value=(pb!==""&&+pb<v.length)?pb:Math.min(5,v.length-1);cmp()}
+function cmp(){const v=PACKS.filter(p=>p.show!==false),a=v[+$("cmA").value],b=v[+$("cmB").value];if(!a||!b){$("cmR").innerHTML="";return}
+ const r=p=>p.dia/eff(p)*100,row=(k,x,y)=>`<div class="cmr"><span>${k}</span><b>${x}</b><b>${y}</b></div>`;
+ $("cmR").innerHTML=`<div class="cmr cmh"><span></span><b>${esc(a.name)}</b><b>${esc(b.name)}</b></div>`+row("Diamonds",fmt(a.dia),fmt(b.dia))+row("Price","₹"+fmt(eff(a)),"₹"+fmt(eff(b)))+row("₹100 me",fmt(Math.round(r(a)))+" 💎",fmt(Math.round(r(b)))+" 💎")+`<p class="hint" style="margin-top:8px">${a===b?"Alag card chuno.":(Math.round(r(a))===Math.round(r(b))?"Dono ka rate barabar hai.":"Zyada fayde ka rate: <b class='ok'>"+esc((r(a)>r(b)?a:b).name)+"</b>")}</p>`}
+$("cmA").onchange=cmp;$("cmB").onchange=cmp;
+/* reorder */
+$("orders").addEventListener("click",e=>{const b=e.target.closest("[data-rb]");if(!b)return;const o=(me?U().orders:G()).find(x=>x.id===b.dataset.rb);if(!o)return;let i=PACKS.findIndex(p=>p.name===o.name&&p.show!==false);if(i<0)i=PACKS.findIndex(p=>p.price===o.price&&p.show!==false);if(i<0)return toast("Ye card ab available nahi hai",true);openPay(i);$("fUid").value=o.uid});
+/* custom blocks (builder) */
+function blockHtml(b){const sec=x=>'<section class="blk">'+x+"</section>",h=b.h?'<div class="sh"><h3>'+esc(b.h)+"</h3></div>":"";
+ if(b.k==="text")return sec(h+'<p class="blkp">'+esc(b.b||"").replace(/\n/g,"<br>")+"</p>");
+ if(b.k==="image")return sec(h+(b.url?'<a href="'+esc(safeUrl(b.url))+'" target="_blank" rel="noopener">':"")+'<img class="blki" src="'+esc(b.src||"")+'" alt="">'+(b.url?"</a>":"")+(b.cap?'<p class="blkp">'+esc(b.cap)+"</p>":""));
+ if(b.k==="video")return sec(h+vidHtml(b.src));
+ if(b.k==="button")return sec('<div style="text-align:center"><a class="btn" href="'+esc(safeUrl(b.url||"#"))+'" target="_blank" rel="noopener">'+esc(b.label||"Click")+"</a></div>");
+ if(b.k==="html")return sec(b.code||"");return""}
+function renderBlocks(){["top","mid","bot"].forEach(p=>{$("blk_"+p).innerHTML=(CFG.blocks||[]).filter(b=>(b.pos||"mid")===p).map(blockHtml).join("")})}
+function renderX(){renderFb();renderRef();fillCmp();renderBlocks();applyHide();$("fx").classList.toggle("off",CFG.s.bgfx==="0")}
+function bkEd(){$("bkEd").innerHTML=CFG.blocks.map((b,i)=>{const f=(k,l,ta)=>`<label class="tl">${l}${ta?`<textarea rows="3" data-f="${k}">${esc(b[k]||"")}</textarea>`:`<input type="text" data-f="${k}" value="${esc(b[k]||"")}">`}</label>`;let n="";
+ if(b.k==="text")n=f("h","Heading")+f("b","Text",1);
+ else if(b.k==="image")n=f("h","Heading (optional)")+'<label class="tl">Photo<input type="file" accept="image/*" data-bf="img"></label>'+(b.src?`<img src="${esc(b.src)}" width="90" style="border-radius:8px;margin-top:6px" alt="">`:"")+f("cap","Caption")+f("url","Link (optional)");
+ else if(b.k==="video")n=f("h","Heading (optional)")+f("src","Video link (YouTube ya .mp4)")+'<label class="tl">Ya video upload (GitHub par, 25MB tak)<input type="file" accept="video/*" data-bf="vid"></label>';
+ else if(b.k==="button")n=f("label","Button ka text")+f("url","Link");else n=f("code","HTML code",1);
+ const ps=[["top","Sabse upar"],["mid","Beech me"],["bot","Sabse neeche"]].map(([v,l])=>`<option value="${v}"${(b.pos||"mid")===v?" selected":""}>${l}</option>`).join("");
+ return`<div class="er5" data-bki="${i}"><b style="color:var(--g)">${b.k.toUpperCase()}</b>${n}<label class="tl">Jagah<select data-f="pos">${ps}</select></label><div class="oa"><button class="btn sm gh" data-bu="${i}">↑</button><button class="btn sm gh" data-bv="${i}">↓</button><button class="btn sm red" data-bx="${i}">DELETE</button></div></div>`}).join("")||'<p class="empty">Abhi koi block nahi.</p>'}
+$("bkAdd").onclick=()=>{CFG.blocks.push({k:$("bkType").value,pos:"mid"});bkEd();edited()};
+$("bkEd").addEventListener("input",e=>{const r=e.target.closest("[data-bki]");if(!r||!e.target.dataset.f)return;CFG.blocks[+r.dataset.bki][e.target.dataset.f]=e.target.value;edited()});
+$("bkEd").addEventListener("change",async e=>{const r=e.target.closest("[data-bki]");if(!r)return;const b=CFG.blocks[+r.dataset.bki],f=e.target.files&&e.target.files[0];if(!f)return;
+ try{if(e.target.dataset.bf==="img")b.src=await fileDataUrl(f,640,60000);else{toast("Upload ho raha hai...");b.src=await ghUpload(f,"media",25)}bkEd();edited();toast("Ho gaya")}catch(x){toast(typeof x==="string"?x:"Upload fail",true)}});
+$("bkEd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const L=CFG.blocks;
+ if(b.dataset.bx!=null){if(!confirm("Ye block hatayein?"))return;L.splice(+b.dataset.bx,1)}
+ else if(b.dataset.bu!=null){const i=+b.dataset.bu;if(i>0)[L[i-1],L[i]]=[L[i],L[i-1]]}
+ else if(b.dataset.bv!=null){const i=+b.dataset.bv;if(i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]]}else return;
+ bkEd();edited()});
+/* live background */
+{const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ document.body.insertAdjacentHTML("afterbegin",'<div id="fx" aria-hidden="true"><i id="au1"></i><i id="au2"></i><canvas id="bgc"></canvas><i id="cg"></i></div>');
+ for(let k=0;k<7;k++){const s=document.createElement("span");s.className="dm";s.textContent="💎";s.style.cssText="--x:"+Math.floor(Math.random()*94)+"%;--s:"+(14+Math.floor(Math.random()*14))+"px;--d:"+(14+Math.random()*12).toFixed(1)+"s;animation-delay:-"+(Math.random()*12).toFixed(1)+"s";$("fx").appendChild(s)}
+ const cv=$("bgc"),cx=cv.getContext("2d");let W=0,H=0,P=[],last=0,mx=-999,my=-999;
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.min(46,Math.round(W*H/20000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,d:.3+Math.random()*.7,dy:0}))}
+ size();addEventListener("resize",size);
+ function draw(t){if(!RM)requestAnimationFrame(draw);if(document.hidden||$("fx").classList.contains("off")||t-last<33)return;last=t;cx.clearRect(0,0,W,H);const c=getComputedStyle(document.documentElement).getPropertyValue("--g").trim()||"#00ffa3",sy=scrollY;
+  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;p.dy=((p.y-sy*.08*p.d)%H+H)%H});
+  cx.lineWidth=1;cx.strokeStyle=c;cx.fillStyle=c;
+  for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.dy-b.dy,d=dx*dx+dy*dy;if(d<14000){cx.globalAlpha=(1-d/14000)*.3;cx.beginPath();cx.moveTo(a.x,a.dy);cx.lineTo(b.x,b.dy);cx.stroke()}}
+   const mdx=a.x-mx,mdy=a.dy-my,md=mdx*mdx+mdy*mdy;if(md<26000){cx.globalAlpha=(1-md/26000)*.6;cx.beginPath();cx.moveTo(a.x,a.dy);cx.lineTo(mx,my);cx.stroke()}
+   cx.globalAlpha=.65;cx.beginPath();cx.arc(a.x,a.dy,1.5*a.d+.6,0,6.3);cx.fill()}}
+ requestAnimationFrame(draw);
+ addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;const g=$("cg");g.style.opacity=1;g.style.transform="translate("+mx+"px,"+my+"px)"},{passive:true});
+ addEventListener("pointerup",()=>setTimeout(()=>{$("cg").style.opacity=0;mx=my=-999},800))}
 /* boot */
 for(let k=0;k<16;k++){const s=document.createElement("i");s.className="sp";s.style.cssText="--x:"+Math.floor(Math.random()*96)+"%;--s:"+(4+Math.floor(Math.random()*6))+"px;--d:"+(3+Math.random()*3).toFixed(1)+"s;--w:"+(Math.random()*4).toFixed(1)+"s";$("sparks").appendChild(s)}
 applyConfig();
 {const s=ls.get("rfx4_session");if(s&&users()[s]){me=s;shown=U().credit;$("cTop").textContent=fmt(shown);render()}}
 const msgs=["STARTING ENGINE","LOADING CARDS","SECURING PAYMENT","READY TO PLAY"];let pr=0;
-const iv=setInterval(()=>{pr=Math.min(100,pr+Math.random()*14+6);$("bar").style.width=pr+"%";$("lp").textContent=Math.floor(pr)+"%";$("lt").textContent=msgs[Math.min(3,Math.floor(pr/26))];if(pr>=100){clearInterval(iv);setTimeout(()=>$("loader").classList.add("hide"),450)}},300);
+const iv=setInterval(()=>{pr=Math.min(100,pr+Math.random()*8+4);$("bar").style.width=pr+"%";$("lp").textContent=Math.floor(pr)+"%";$("lt").textContent=msgs[Math.min(3,Math.floor(pr/26))];if(pr>=100){clearInterval(iv);setTimeout(()=>$("loader").classList.add("hide"),holdMs())}},300);
 </script>
 </body>
 </html>
