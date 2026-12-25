@@ -313,6 +313,7 @@ figcaption.cap{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-
 <div class="h4">CARD DESIGN (APNI PHOTO)</div><p class="hint">Apna banaya card yahan lagao. Sabhi cards par wahi aayega (kisi ek card ki alag photo Cards tab me). Photo card jaisi (lagbhag 1.6 : 1) rakho.</p>
 <label class="tl">Sabhi cards ki photo<input type="file" id="sArt" accept="image/*"></label><img id="aPrev" alt="" width="150" style="margin-top:6px;border-radius:8px;display:none"><button class="btn sm gh" id="aRes" type="button">PURANI PHOTO</button>
 <label class="tl">Card par naam / diamonds / price site likhe?<select data-s="cardTxt"><option value="1">Haan</option><option value="0">Nahi (meri photo me pehle se hai)</option></select></label>
+<label class="tl">DEMO: order turant apne aap approve ho aur stock photo mile? (sirf try ke liye, paise check nahi hote)<select data-s="demo"><option value="0">Nahi (owner approve kare)</option><option value="1">Haan, auto-approve (DEMO)</option></select></label>
 <label class="tl">Har card alag rang (hue)<select data-s="hue"><option value="1">Haan</option><option value="0">Nahi</option></select></label>
 <div class="h4">LOOK</div>
 <div class="r3"><label class="tl">Rang 1<input type="color" data-s="g"></label><label class="tl">Rang 2<input type="color" data-s="b"></label><label class="tl">Rang 3<input type="color" data-s="p"></label></div>
@@ -425,10 +426,15 @@ $("aForm").addEventListener("submit",async e=>{
 function closeAfter(msg){const go=pend;pend=null;$("auth").classList.remove("show");$("iP").value="";shown=me?U().credit:0;$("cTop").textContent=fmt(shown);render();toast(msg);if(go!==null&&me)openPay(go)}
 /* payment + order code */
 const rdq=()=>{try{return JSON.parse(localStorage.getItem("rfx10_q")||"[]")}catch(e){return[]}};
+function demoDeliver(o){try{const pk=pkOf(o);let it=null;const all=stkAll();if(pk&&pk.sid){const L=all[pk.sid]||[];it=L.find(x=>!x.used);if(it){it.used=true;saveStk(all);pk.left=L.filter(x=>!x.used).length}}
+ const done=u=>{const x=u.orders.find(q=>q.id===o.id);if(!x)return;x.status="approved";x.demo=1;if(it)x.img=it.img;u.credit=(u.credit||0)+x.dia;if(!u.card)u.card="7777 "+Array.from({length:3},()=>1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000).join(" ")};
+ if(me)commit(done);else{const l=G(),x=l.find(q=>q.id===o.id);if(x){x.status="approved";x.demo=1;if(it)x.img=it.img;saveG(l)}}
+ const a=rd("rfx10_a",{});a[o.id]="auto";ls.set("rfx10_a",JSON.stringify(a));
+ const o2=(me?U().orders:G()).find(q=>q.id===o.id);render();$("modal").classList.remove("show");setTimeout(()=>showCard(o2||o),400)}catch(e){toast("Demo delivery fail",true)}}
 function Q(o){const l=rdq();l.push({id:o.id,code:orderCode(o),n:o.name,p:o.price,u:o.uid,t:o.utr,ts:o.ts});try{localStorage.setItem("rfx10_q",JSON.stringify(l))}catch(e){}}
-function qList(){const a=rd("rfx10_a",{}),l=rdq().filter(x=>!a[x.id]);return l.length?'<div class="h4">NAYE ORDERS ('+l.length+')</div>'+l.map(x=>`<div class="oa" style="justify-content:space-between;border:1px solid var(--l);border-radius:10px;padding:8px;margin:6px 0"><span>${esc(x.n)} · ₹${fmt(x.p)}<br><small>UID ${esc(rd("rfx10_u",{})[x.id]||x.u)} · UTR ${esc(x.t)}</small></span><button class="btn sm" data-q="${esc(x.id)}">CHECK</button></div>`).join(""):""}
+function qList(){const a=rd("rfx10_a",{}),l=rdq().filter(x=>!a[x.id]||a[x.id]==="auto");return l.length?'<div class="h4">NAYE ORDERS ('+l.length+')</div>'+l.map(x=>`<div class="oa" style="justify-content:space-between;border:1px solid var(--l);border-radius:10px;padding:8px;margin:6px 0"><span>${esc(x.n)} · ₹${fmt(x.p)}<br><small>UID ${esc(rd("rfx10_u",{})[x.id]||x.u)} · UTR ${esc(x.t)}</small></span>${rd("rfx10_a",{})[x.id]==="auto"?"<b style=\"color:#6f6\">✅ AUTO APPROVED</b>":""}<button class="btn sm gh" data-q="${esc(x.id)}">CHECK</button><button class="btn sm" data-qa="${esc(x.id)}">✅ APPROVE</button></div>`).join(""):""}
 function qShow(){const d=$("qBox");if(d)d.innerHTML=qList()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const x=rdq().find(q=>q.id===b.dataset.q);if(x){$("adIn").value=x.code;$("adCheck").click()}});
+document.addEventListener("click",async e=>{const ba=e.target.closest("[data-qa]");if(ba){const x=rdq().find(q=>q.id===ba.dataset.qa);if(x){$("adIn").value=x.code;$("adCheck").click();await new Promise(r=>setTimeout(r,250));const ok=$("adOk");if(ok)ok.click();else toast("Pehle payment check karo",true)}return}const b=e.target.closest("[data-q]");if(!b)return;const x=rdq().find(q=>q.id===b.dataset.q);if(x){$("adIn").value=x.code;$("adCheck").click()}});
 const waLink=o=>"https://wa.me/"+(CFG.s.wa||OWNER_WA)+"?text="+encodeURIComponent("Rohit FX order\n"+orderCode(o));
 function orderCode(o){return"RFX1."+b64u(enc.encode(JSON.stringify({i:o.id,e:o.e||me||"guest",p:o.price,u:o.uid,t:o.utr,s:o.ts,n:o.name,d:o.dia,c:o.cp||""})))}
 function openPay(i){if(PACKS[i]&&PACKS[i].stk&&PACKS[i].left<=0)return toast("Ye card abhi sold out hai",true);
@@ -446,7 +452,7 @@ $("mGo").onclick=()=>{
  if(Object.values(users()).some(x=>x.orders.some(o=>o.utr===utr))||G().some(o=>o.utr===utr))return toast("Ye UTR pehle use ho chuka hai",true);
  const o={id:rid(),e:me||"guest",name:sel.name,price:cur.p,cp:cur.cp,dia:sel.dia,uid,utr,ts:Date.now(),date:new Date().toLocaleDateString("en-IN"),status:"pending"};
  if(me)commit(u=>{u.uid=uid;u.orders.push(o)});else{const l=G();l.push(o);saveG(l)}
- render();$("oCode").value=orderCode(o);Q(o);
+ render();$("oCode").value=orderCode(o);Q(o);if(CFG.s.demo==="1")setTimeout(()=>demoDeliver(o),600);
  $("dsteps").innerHTML="✅ Tumhara order owner ko chala gaya.<br>Owner payment check karke approve karega, to card ki photo apne aap yahin (Mere Orders me) aa jayegi, phir apna UID daalo.";
  $("mCard").innerHTML='<div class="dbl" style="padding:26px 8px;border:1px dashed var(--l);border-radius:12px">⏳ Tumhara card owner approve karte hi yahin aur "Mere Orders" me dikhega</div>';$("payForm").classList.add("hidden");$("payDone").classList.remove("hidden");toast("Order owner ko chala gaya!");sPing()};
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copy ho gaya.")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copy ho gaya.")}catch(x){toast("Copy nahi hua, code select karke copy karo.",true)}a.remove()}}
@@ -559,7 +565,7 @@ const TX=[["brand","Logo (upar)",()=>document.querySelector("header .brand")],["
 ["fb_h","Feedback heading",()=>$("fbSec").querySelector(".sh h3")],["fb_p","Feedback text",()=>$("fbSec").querySelector(".sh p")],["faq_h","FAQ heading",()=>FSEC.querySelector(".sh h3")],["foot","Footer",()=>document.querySelector("footer")]];
 const TDEF={};TX.forEach(([k,l,f])=>{TDEF[k]=f().innerHTML});
 const FAQ0=[...FSEC.querySelectorAll("details")].map(d=>({q:d.querySelector("summary").innerHTML,a:d.querySelector("p").innerHTML}));
-const defS={upi:UPI_ID,upn:UPI_NAME,wa:OWNER_WA,g:"#00ffa3",b:"#00b4ff",p:"#a855f7",banner:"",css:"",timerEnd:"",timerText:"Limited offer",offpct:"",popOn:"1",cardTxt:"1",hue:"1",cardArt:"",refcode:"DOST5",bgfx:"1",introSnd:"",voice:"रोहित एफएक्स में आपका स्वागत है। अपना डायमंड कार्ड चुनें।"};
+const defS={upi:UPI_ID,upn:UPI_NAME,wa:OWNER_WA,g:"#00ffa3",b:"#00b4ff",p:"#a855f7",banner:"",css:"",timerEnd:"",timerText:"Limited offer",offpct:"",popOn:"1",cardTxt:"1",demo:"0",hue:"1",cardArt:"",refcode:"DOST5",bgfx:"1",introSnd:"",voice:"रोहित एफएक्स में आपका स्वागत है। अपना डायमंड कार्ड चुनें।"};
 const defCp=[{code:"SPIN3",pct:3,on:true},{code:"SPIN5",pct:5,on:true},{code:"RFX10",pct:10,on:false},{code:"DOST5",pct:5,on:false}],defSp=[{label:"3% OFF",code:"SPIN3"},{label:"Try again",code:""},{label:"5% OFF",code:"SPIN5"},{label:"Try again",code:""},{label:"3% OFF",code:"SPIN3"},{label:"Try again",code:""}],defPop=[];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const mk=o=>({t:(o&&o.t)||{},packs:(o&&o.packs&&o.packs.length)?clone(o.packs):defPacks(),faq:(o&&o.faq&&o.faq.length)?clone(o.faq):clone(FAQ0),s:Object.assign({},defS,(o&&o.s)||{}),coupons:Array.isArray(o&&o.coupons)?clone(o.coupons):clone(defCp),spin:(o&&o.spin&&o.spin.length>1)?clone(o.spin):clone(defSp),pop:Array.isArray(o&&o.pop)?clone(o.pop):clone(defPop),fb:Array.isArray(o&&o.fb)?o.fb.map(x=>({k:x.k||"img",src:x.src||x.img||"",cap:x.cap||"",name:x.name||"",stars:x.stars==null?5:x.stars})):[],blocks:Array.isArray(o&&o.blocks)?clone(o.blocks):[],slides:Array.isArray(o&&o.slides)?clone(o.slides):[],hide:Array.isArray(o&&o.hide)?clone(o.hide):[]});
@@ -844,7 +850,7 @@ function saveStk(o){try{localStorage.setItem("rfx9_stock",JSON.stringify(o));ret
 const stkList=p=>(p.sid&&stkAll()[p.sid])||[],stkLeft=p=>stkList(p).filter(x=>!x.used).length,stkTotal=p=>stkList(p).length;
 function syncLeft(p){const t=stkTotal(p);if(t){p.stk=true;p.left=stkLeft(p)}else{delete p.stk;delete p.left}}
 const dataUrlBytes=d=>Uint8Array.from(atob(d.split(",")[1]),c=>c.charCodeAt(0));
-const pkOf=o=>CFG.packs.find(x=>x.name===o.n&&x.sid)||CFG.packs.find(x=>x.name===o.n)||CFG.packs.find(x=>x.dia===o.d&&x.sid);
+const pkOf=o=>{const n=o.n||o.name,d=o.d||o.dia;return CFG.packs.find(x=>x.name===n&&x.sid)||CFG.packs.find(x=>x.name===n)||CFG.packs.find(x=>x.dia===d&&x.sid)};
 function stockPick(o){const pk=pkOf(o);if(!pk||!pk.sid)return null;const all=stkAll(),L=all[pk.sid]||[],as=rd("rfx9_assign",{});
  let it=as[o.i]&&L.find(x=>x.id===as[o.i]);
  if(!it){it=L.find(x=>!x.used);if(!it)return null;it.used=true;as[o.i]=it.id;ls.set("rfx9_assign",JSON.stringify(as));if(!saveStk(all))return null;pk.left=L.filter(x=>!x.used).length;edited()}
